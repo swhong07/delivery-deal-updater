@@ -1,0 +1,8 @@
+{
+  "appId": "kr.swhong.deliverydeal",
+  "appName": "배달 최저가",
+  "webDir": "www",
+  "plugins": {
+    "CapacitorHttp": { "enabled": true }
+  }
+}

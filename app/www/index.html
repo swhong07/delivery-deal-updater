@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배달 최저가 비교</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15100a);--ink:light-dark(#2a1a0c,#f6ead2);--mute:light-dark(#7a6450,#b9a585);
+--band:light-dark(#ffc21a,#2b1e06);--bandink:light-dark(#2a1a0c,#ffd24d);
+--card:light-dark(#fff6dc,#211809);--line:light-dark(#efdfb4,#3a2c14);
+--red:light-dark(#d9361b,#ff6a4a);--bar:light-dark(#ffc21a,#e0a400)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:var(--bandink)}
+h1{font:400 clamp(34px,6vw,52px)/1.05 "Black Han Sans",sans-serif;margin:0 0 10px}
+h2{font:400 26px/1.1 "Black Han Sans",sans-serif;margin:0 0 14px}
+h3{font-size:16px;margin:18px 0 8px}
+header p{margin:0;max-width:62ch;font-weight:500}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:end}
+.pnote{margin:8px 0 0;font-size:14px}
+.pnote button{font:inherit;font-weight:700;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:inherit}
+label.f{display:grid;gap:4px;font-size:14px;font-weight:700}
+select,input{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=number]{width:100%}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.win{background:var(--ink);color:var(--bg);border-radius:16px;padding:18px 20px;margin-bottom:18px}
+.win b{font:400 clamp(28px,5vw,40px)/1.1 "Black Han Sans",sans-serif;display:block;margin:4px 0}
+.win span{color:var(--bar)}
+ol{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.r{border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.r.top{border-color:var(--red)}
+.rh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.no{font:400 28px/1 "Black Han Sans",sans-serif;color:var(--red);width:1.6em}
+.nm{font-weight:700;font-size:18px;flex:1}
+.pr{font:400 28px/1 "Black Han Sans",sans-serif}
+.track{height:12px;background:var(--line);border-radius:6px;margin:10px 0 8px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--bar);border-radius:6px}
+.r.top .track i{background:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.chips s{text-decoration:none;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.chips s.m{color:var(--red);border-color:var(--red)}
+.go{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:700;color:var(--red)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 12px;border:2px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px}
+.pills label:has(input:checked){border-color:var(--ink);background:var(--band);color:var(--bandink)}
+.pills input{width:18px;height:18px;min-height:0;accent-color:var(--red)}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.apps fieldset{border:2px solid var(--line);border-radius:12px;padding:8px 12px 12px;margin:0;display:grid;gap:8px}
+.apps legend{font-weight:700;padding:0 4px}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:14px;color:var(--mute)}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button.x{min-height:36px;padding:4px 10px;background:transparent;color:var(--red);border-color:var(--red)}
+.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end;margin-top:14px}
+.add select,.add input{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+section+section{border-top:2px solid var(--line)}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;border:1px solid var(--line)}
+.tag.real{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag.tip{border-color:var(--ink)}
+.tag.end{color:var(--mute)}
+tr.off td{color:var(--mute)}
+a{color:var(--red)}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.fh h2{margin:0}
+.near{margin-top:22px;border-top:2px solid var(--line);padding-top:16px}
+.nl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.nl li{border:2px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:4px}
+.nb span{color:var(--mute);font-size:14px}
+.nd{color:var(--red);font-weight:700;font-size:14px}
+button.sm{min-height:40px;padding:4px 12px;justify-self:start;font-size:14px}
+.addr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.addr select{flex:1;min-width:160px}
+.addf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:8px;align-items:end;margin-top:6px}
+.addf input{width:100%}
+@media(max-width:480px){.addf{grid-template-columns:minmax(0,1fr)}}
+.feed{border:2px solid var(--ink);border-radius:14px;padding:14px 16px;margin-bottom:22px}
+.feed h2{margin-bottom:6px}
+.live{margin:0 0 8px;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.live::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--mute)}
+.live.on::before{background:#1fa463}
+#feed{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-height:320px;overflow-y:auto}
+#feed li{display:grid;gap:2px;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
+#feed li:first-child{border-top:0;padding-top:0}
+#feed time{font-size:13px;color:var(--mute)}
+#feed b{font-weight:700}
+#feed .k-new b{color:#1fa463}#feed .k-end b{color:var(--mute)}#feed .k-fix b{color:var(--red)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>같은 메뉴, 어디서 시킬까</h1>
+<p>앱을 하나씩 열지 않아도 돼요. 내 카드, 멤버십, 쿠폰을 기준으로 배달앱 4곳의 예상 결제금액을 싼 순서로 보여드려요.</p>
+<div class="ctl">
+<label class="f">주문 방식<select id="mode"><option value="d">배달</option><option value="p">포장</option></select></label>
+<label class="f">업종<select id="cat"></select></label>
+<label class="f">브랜드<select id="brand"></select></label>
+<label class="f">메뉴<select id="menu"></select></label>
+<label class="f">수량<select id="qty"><option>1</option><option>2</option><option>3</option></select></label>
+<label class="f">메뉴 가격<input id="price" type="number" inputmode="numeric" min="0" step="100" style="width:120px"></label>
+</div>
+<p id="pnote" class="pnote"></p>
+</div></header>
+
+<main>
+<section class="band"><div class="in grid">
+<div>
+<div class="win" id="win"></div>
+<ol id="rank"></ol>
+<div class="near" id="near-box">
+<h2>내 주변 가게</h2>
+<div class="addr"><input id="kkey" type="password" placeholder="카카오 REST API 키 (한 번만 입력)" autocomplete="off" style="flex:1;min-width:160px"><button class="ghost sm" id="near-go" type="button">지금 주소 주변 찾기</button></div>
+<p class="note" id="near-msg">위에서 고른 배달 주소 반경 2km의 프랜차이즈 매장을 찾아요. 키와 결과는 이 휴대폰에만 저장돼요.</p>
+<div id="near"></div>
+</div>
+<p class="note">배달비와 일부 메뉴 가격은 예시 값이고, 할인은 아래 표의 "확인됨"과 "제보" 항목만 계산해요. 주문 전에 앱에서 최종 금액을 확인하세요.</p>
+</div>
+<div>
+<div class="feed">
+<div class="fh"><h2>실시간 업데이트</h2><button class="ghost sm" id="refresh" type="button">새로고침</button></div>
+<p class="live" id="live">연결 중…</p>
+<ul id="feed"></ul>
+</div>
+<h2>내 결제 수단</h2>
+<h3>보유 카드</h3>
+<div class="pills" id="cards"></div>
+<h3>가입한 멤버십</h3>
+<div class="pills" id="mems"></div>
+<p class="note">쿠팡 와우는 매 주문 배달비 0원, 요기패스 Plus는 월 3,900원(출시가 2,900원, 12월에 최근 30일 구독 이력 없이 가입하면 첫 달 무료)에 무료배달·포장 5% 할인·적립 5%(월 5,000P 한도)예요. 무료배달 최소주문과 대상 가게는 공개되지 않았어요(예전 요기패스X는 배지 가게 15,000원 이상). 여기선 0원으로 계산해요. 배민클럽은 알뜰배달만 무료이고 한집배달은 할인만 돼요(여기선 0원으로 계산).</p>
+<h3>계산에 쓸 할인 정보</h3>
+<div class="pills"><label><input type="checkbox" id="ex">확인 안 된 예시 할인도 포함</label></div>
+<h3>배달 주소</h3>
+<div class="addr"><select id="addr" aria-label="배달 주소 선택"></select><button class="x" id="addr-del" type="button">이 주소 삭제</button></div>
+<p class="note" id="addr-full"></p>
+<form class="addf" id="addf2">
+<label class="f">이름<input id="ad-name" type="text" maxlength="12" placeholder="예: 회사"></label>
+<label class="f">주소<input id="ad-addr" type="text" maxlength="80" placeholder="도로명 주소"></label>
+<button type="submit">주소 추가</button>
+</form>
+<h3 id="appin-h">앱별 배달비와 보유 쿠폰 (선택한 주소 기준)</h3>
+<div class="apps" id="appin"></div>
+<p class="note">배달비는 주소마다 따로 저장돼요. 집과 회사처럼 주소를 바꾸면 그 주소의 배달비로 다시 계산해요. 쿠폰은 앱에서 받은 할인 금액을 넣으세요.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>할인 정보</h2>
+<p class="note" style="margin:0 0 12px">이 표를 최신으로 유지하는 게 이 앱의 핵심이에요. 새 혜택을 추가하거나 끝난 혜택을 지우면 순위에 바로 반영돼요.</p>
+<table class="stack"><thead><tr><th>상태</th><th>앱</th><th>종류</th><th>조건</th><th>할인</th><th>최소주문</th><th>설명</th><th>기간</th><th></th></tr></thead><tbody id="promos"></tbody></table>
+<form class="add" id="addf">
+<label class="f">앱<select id="a-app"></select></label>
+<label class="f">종류<select id="a-kind"><option value="card">카드 할인</option><option value="app">앱 쿠폰</option><option value="brand">브랜드 할인</option></select></label>
+<label class="f">카드<select id="a-card"></select></label>
+<label class="f">브랜드<select id="a-brand" disabled></select></label>
+<label class="f">방식<select id="a-type"><option value="amt">정액(원)</option><option value="pct">정률(%)</option></select></label>
+<label class="f">할인값<input id="a-v" type="number" inputmode="numeric" min="0" value="3000"></label>
+<label class="f">최대할인(정률)<input id="a-cap" type="number" inputmode="numeric" min="0" placeholder="없음"></label>
+<label class="f">최소주문<input id="a-min" type="number" inputmode="numeric" min="0" value="20000"></label>
+<label class="f">종료일<input id="a-until" type="date"></label>
+<label class="f">설명<input id="a-note" type="text" maxlength="40" placeholder="예: 12월 주말 한정"></label>
+<button type="submit">추가</button>
+</form>
+<div class="row"><button class="ghost" id="reset" type="button">내가 추가한 할인 모두 지우기</button></div>
+<h3>조사 결과 (2026년 12월 13일 기준)</h3>
+<ul class="note" style="font-size:15px;padding-left:20px">
+<li>배달앱 카드 할인은 대부분 며칠짜리 단기 행사예요. 공식 출처로 지금 유효한 걸 확인한 건 땡겨요 롯데온 쿠폰뿐이고, 신한 SOL페이 추가 할인은 커뮤니티 제보예요.</li>
+<li>배민(현대카드, KB국민카드)과 쿠팡이츠, 요기요의 12월 카드 할인은 공식 출처로 확인하지 못했어요. 표의 "예시" 항목은 계산에서 빠져 있고, 오른쪽 위 체크박스로 포함할 수 있어요.</li>
+<li>배민은 12월 31일까지 <a href="https://www.ftoday.co.kr/news/articleView.html?idxno=370894" target="_blank" rel="noopener">배짱할인</a>을 진행하지만, 할인은 주차별 특정 메뉴(버거 반값 등)에 붙어서 표에 넣지 않았어요.</li>
+<li>메뉴 가격: BHC 뿌링클 권장가 21,000원, 교촌 허니콤보와 BBQ 황금올리브는 23,000원이에요. BHC는 2025년부터 점주가 가격을 정해서 배달앱 가격이 매장마다 최대 2,000원 높을 수 있어요(<a href="https://biz.sbs.co.kr/amp/article/20000238754" target="_blank" rel="noopener">SBS Biz</a>). 나머지 메뉴 가격은 예시예요.</li>
+<li>업종별 주요 프랜차이즈 28개를 넣었어요. 메뉴 가격은 12월 14일에 다시 확인했어요. 표시가 없는 건 공식 홈페이지·기사로 확인한 가격이고, "참고가"는 지점 메뉴판이나 가격 정리 글 기준이라 우리 동네 가게와 1~3천 원 다를 수 있어요. 배달앱에서 본 가격으로 고쳐 쓰면 저장돼요. 확인한 가격: 맥도날드 빅맥 세트 7,600원(<a href="https://www.nongmin.com/article/20260219500320" target="_blank" rel="noopener">농민신문</a>), 엽기떡볶이 14,000원(2027년 7월 인상 예정, <a href="https://www.ytn.co.kr/_ln/0102_202606230912257575" target="_blank" rel="noopener">YTN</a>), 파파존스는 12월 14일부터 L 2,000원 인상(<a href="https://www.hankyung.com/article/202612085486g" target="_blank" rel="noopener">한국경제</a>).</li>
+</ul>
+<h3>계산 규칙</h3>
+<p class="note" style="font-size:15px">포장을 고르면 배달비가 빠지고, 요기패스 Plus 회원은 포장 5% 할인(<a href="https://www.asiatime.co.kr/article/20261201500059" target="_blank" rel="noopener">아시아타임즈</a>)이 붙어요. 가게마다 다른 포장 할인은 직접 입력해 주세요. 쿠팡 와우 포장 할인은 공식 출처를 찾지 못해 넣지 않았고, 앱 쿠폰과 카드 할인은 포장에도 똑같이 적용된다고 가정해요.</p>
+<p class="note" style="font-size:15px">최종가 = 메뉴가 × 수량 + 배달비(멤버십이면 0원) − 브랜드 할인 − 앱 쿠폰(보유 쿠폰과 앱 쿠폰 중 큰 것 하나) − 카드 할인(내 카드 중 가장 큰 것 하나). 카드 할인의 최소주문과 정률 계산은 쿠폰을 뺀 결제금액 기준이에요. 실제 중복 규칙은 앱마다 다를 수 있어요.</p>
+</div></section>
+</main>
+
+<script>
+{
+const APPS=[
+ {id:'bm',name:'배달의민족',url:'https://www.baemin.com',mem:'배민클럽',fee:3500,adj:0},
+ {id:'ce',name:'쿠팡이츠',url:'https://www.coupangeats.com',mem:'쿠팡 와우',fee:3000,adj:0},
+ {id:'yg',name:'요기요',url:'https://www.yogiyo.co.kr',mem:'요기패스 Plus',pk:5,fee:3500,adj:0},
+ {id:'dd',name:'땡겨요',url:'https://www.ddangyo.com',mem:null,fee:2500,adj:0}];
+// m: [메뉴, 가격, 1=공식 홈페이지·기사로 확인 / 2=참고가(4번째 칸=근거) / 없으면 추정]
+const CATS=['치킨','피자','버거','족발·보쌈','떡볶이·분식'];
+const BH='BHC는 매장마다 가격을 정해요(자율가격제). 블로그 기준 ';
+const BRANDS=[
+ {n:'BHC',c:'치킨',u:'마리',m:[['뿌링클',21000,2,BH+'21,000~23,000원이에요.'],['뿌링클 콤보',25000,2,BH+'25,000원 안팎이에요.'],['뿌링클 순살',25000,2,BH+'25,000원 안팎이에요.'],['맛초킹',23000,2,BH+'21,000~23,000원이에요.'],['후라이드',22000,2,BH+'22,000원 안팎이에요.']]},
+ {n:'BBQ',c:'치킨',u:'마리',m:[['황금올리브치킨',23000,1],['황올 반+양념 반',24000,1],['자메이카 통다리구이',24000,1],['황금올리브치킨 양념',24500,1]]},
+ {n:'교촌치킨',c:'치킨',u:'마리',m:[['허니콤보',23000,1],['레드콤보',23000,1],['반반콤보 (간장+레드)',23000,1]]},
+ {n:'굽네치킨',c:'치킨',u:'마리',m:[['고추 바사삭',19900,1],['오리지널',17900,1],['볼케이노',19900,1]]},
+ {n:'처갓집양념치킨',c:'치킨',u:'마리',m:[['슈프림양념치킨',24000,2,'여러 지점 메뉴판 기준이에요(지점별 23,000~26,000원).'],['허니올리고당 양념치킨',23000,2,'여러 지점 메뉴판 기준이에요(지점별 22,000~24,000원).'],['후라이드',21000,2,'여러 지점 메뉴판 기준이에요(지점별 20,000~23,000원).']]},
+ {n:'도미노피자',c:'피자',u:'판',m:[['포테이토 L',29400,1],['슈퍼디럭스 L',30400,1],['페퍼로니 L',27400,1]]},
+ {n:'피자헛',c:'피자',u:'판',m:[['수퍼슈프림 L',23900,2,'공식 홈페이지 포장 가격이에요. 배달 주문은 더 비쌀 수 있어요.'],['클래식 페페로니 L',15900,2,'공식 홈페이지 포장 가격이에요. 배달 주문은 더 비쌀 수 있어요.'],['치즈 러버 L',13900,2,'공식 홈페이지 포장 가격이에요. 배달 주문은 더 비쌀 수 있어요.']]},
+ {n:'버거킹',c:'버거',u:'세트',m:[['와퍼 세트',9600,1],['콰트로치즈와퍼 세트',11400,2,'블로그 가격 정리 기준이에요(공식 가격표 없음). 자료별 10,400~11,400원이에요.'],['통새우와퍼 세트',11400,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).']]},
+ {n:'푸라닭',c:'치킨',u:'마리',m:[['씬 후라이드',19900,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).'],['고추마요 치킨',21900,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).'],['블랙알리오',21900,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).']]},
+ {n:'노랑통닭',c:'치킨',u:'마리',m:[['엄청 큰 후라이드',21000,1],['엄청 큰 양념',23000,1]]},
+ {n:'네네치킨',c:'치킨',u:'마리',m:[['후라이드',20000,1],['치즈스노윙',23000,1],['오리엔탈파닭',23000,1]]},
+ {n:'멕시카나',c:'치킨',u:'마리',m:[['후라이드',19000,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).'],['양념치킨',21000,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).'],['땡초치킨',22000,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).']]},
+ {n:'자담치킨',c:'치킨',u:'마리',m:[['후라이드',23000,2,'2025년 인상 기사 기준이에요.'],['맵슐랭치킨',25000,2,'2025년 인상 기사 기준이에요.'],['양념치킨',25000,2,'2025년 인상 기사 기준이에요.']]},
+ {n:'호식이두마리치킨',c:'치킨',u:'세트',m:[['두마리 후라이드',25000,2,'배달앱 가격 인상 기사(2025년) 기준이에요.'],['한마리+한마리 (양념 등)',28000,2,'여러 지점 메뉴판 기준이에요(지점별 28,000~29,000원).']]},
+ {n:'파파존스',c:'피자',u:'판',m:[['수퍼 파파스 L',30500,1],['존스 페이버릿 L',31500,1],['페퍼로니 L',27500,1]]},
+ {n:'미스터피자',c:'피자',u:'판',m:[['포테이토골드 M',31500,2,'여러 지점 메뉴판 기준이에요(여러 곳에서 같은 가격).'],['페퍼로니플러스 M',19900,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).']]},
+ {n:'피자알볼로',c:'피자',u:'판',m:[['어깨피자 L',32000,2,'여러 지점 메뉴판 기준이에요(자료별 28,000~32,000원).'],['꿈을피자 L',31000,2,'여러 지점 메뉴판 기준이에요.']]},
+ {n:'맥도날드',c:'버거',u:'세트',m:[['빅맥 세트',7600,1],['불고기버거 세트',5500,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).'],['맥스파이시 상하이 세트',7700,2,'블로그 가격 정리 기준이에요(공식 가격표 없음). (2026년 10월 확인)']]},
+ {n:'롯데리아',c:'버거',u:'개',m:[['리아 불고기 (단품)',5100,1],['리아 새우 (단품)',5100,1],['한우불고기버거 (단품)',9200,1]]},
+ {n:'맘스터치',c:'버거',u:'세트',m:[['싸이버거 세트',7700,2,'2026년 인상 기사 기준이에요.'],['싸이버거 (단품)',5200,1],['후라이드빅싸이순살',12900,1]]},
+ {n:'KFC',c:'버거',u:'세트',m:[['징거버거 세트',8100,2,'블로그 가격 정리 기준이에요(공식 가격표 없음). 자료별 7,900~8,800원이에요.'],['징거타워 세트',10400,1]]},
+ {n:'원할머니보쌈족발',c:'족발·보쌈',u:'개',m:[['부드러운족발',46000,2,'여러 지점 메뉴판 기준이에요(지점별 43,000~46,000원).'],['반반족발',52000,2,'여러 지점 메뉴판 기준이에요.'],['매운火족발',52000,2,'여러 지점 메뉴판 기준이에요.'],['모둠보쌈 (소)',38000,2,'여러 지점 메뉴판 기준이에요(38,000원부터).'],['보족세트 (중)',52000,2,'여러 지점 메뉴판 기준이에요(52,000원부터).']]},
+ {n:'가장맛있는족발',c:'족발·보쌈',u:'개',m:[['앞발 족발',45000,2,'여러 지점 메뉴판 기준이에요(지점별 42,000~45,000원).'],['뒷발 족발',41000,2,'여러 지점 메뉴판 기준이에요(지점별 38,000~41,000원).'],['반반 족발 (족발+불족)',45000,2,'여러 지점 메뉴판 기준이에요(지점별 42,000~47,000원).']]},
+ {n:'족발야시장',c:'족발·보쌈',u:'개',m:[['오리지널 족발 (중)',39000,2,'여러 지점 메뉴판 기준이에요(지점별 37,000~42,000원).'],['직화 불족발 (중)',39000,2,'여러 지점 메뉴판 기준이에요(지점별 37,000~42,000원).']]},
+ {n:'동대문엽기떡볶이',c:'떡볶이·분식',u:'개',m:[['엽기떡볶이',14000,1],['로제떡볶이',16000,1],['마라떡볶이',16000,1]]},
+ {n:'신전떡볶이',c:'떡볶이·분식',u:'인분',m:[['신전떡볶이',4500,2,'블로그 가격 정리 기준이에요(공식 가격표 없음). 지점마다 달라요.'],['치즈떡볶이',6500,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).'],['로제떡볶이',6500,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).']]},
+ {n:'배떡',c:'떡볶이·분식',u:'개',m:[['로제떡볶이 (1~2인)',11000,2,'여러 지점 메뉴판 기준이에요.'],['1인 로제떡볶이',6500,2,'여러 지점 메뉴판 기준이에요.']]},
+ {n:'청년다방',c:'떡볶이·분식',u:'개',m:[['불향차돌떡볶이',20000,2,'블로그 가격 정리 기준이에요(공식 가격표 없음). 약 1년 전 자료예요.'],['크림차돌떡볶이',20000,2,'블로그 가격 정리 기준이에요(공식 가격표 없음). 약 1년 전 자료예요.']]}];
+const CARDS=['신한 SOL페이','신한카드','삼성카드','현대카드','KB국민카드','하나카드','우리카드','롯데카드','NH농협카드','BC카드'];
+// t: real 기사·공식 확인 / tip 커뮤니티 제보 / ex 예시 / mine 내가 추가
+const SAMPLE=[
+ {id:'dd-lotteon',t:'real',app:'dd',kind:'app',type:'amt',v:3000,min:15000,until:'2026-12-31',note:'롯데온 이용 고객에게 주는 땡겨요 쿠폰 (롯데온에서 받기). 금액은 데일리안 기사 기준',src:'https://www.fnnews.com/news/202611250915365035'},
+ {id:'dd-solpay',t:'tip',app:'dd',kind:'card',card:'신한 SOL페이',type:'amt',v:1000,min:0,note:'SOL페이 결제 시 1~2천원 추가 할인 (낮은 값으로 계산, 조건 미확인)',src:'https://bbs.ruliweb.com/mobile/board/1020/read/109820'},
+ {id:'dd-bhc6000',t:'tip',app:'dd',kind:'brand',brand:'BHC',type:'amt',v:6000,min:0,until:'2026-12-18',note:'신한 SOL 앱에서 받는 BHC 6천원 쿠폰. 12/12 게시, 쿠폰 기간 1주일(글 기준), 최소주문 미확인',src:'https://bbs.ruliweb.com/mobile/board/1020/read/109820'},
+ {t:'ex',app:'ce',kind:'card',card:'삼성카드',type:'amt',v:3000,min:20000,note:'삼성카드 결제 할인'},
+ {t:'ex',app:'bm',kind:'card',card:'현대카드',type:'amt',v:3000,min:20000,note:'현대카드 결제 할인'},
+ {t:'ex',app:'bm',kind:'card',card:'KB국민카드',type:'pct',v:10,cap:3000,min:15000,note:'국민카드 10% 할인'},
+ {t:'ex',app:'yg',kind:'card',card:'하나카드',type:'amt',v:3000,min:18000,note:'하나카드 결제 할인'},
+ {t:'ex',app:'bm',kind:'brand',brand:'BHC',type:'amt',v:2000,min:20000,note:'bhc 브랜드 할인'},
+ {t:'ex',app:'ce',kind:'brand',brand:'교촌치킨',type:'amt',v:3000,min:20000,note:'교촌 브랜드 할인'},
+ {t:'ex',app:'yg',kind:'brand',brand:'도미노피자',type:'pct',v:20,cap:6000,min:25000,note:'도미노 20% 할인'}];
+const OLDNOTES=['신한카드 결제 할인','삼성카드 결제 할인','현대카드 결제 할인','국민카드 10% 할인','하나카드 결제 할인','주말 할인 쿠폰','bhc 브랜드 할인','교촌 브랜드 할인','굽네 브랜드 할인','도미노 20% 할인','BBQ 브랜드 할인','첫 주문 아닌 재주문 쿠폰'];
+const TAG={real:'확인됨',tip:'제보',ex:'예시',mine:'내가 추가'};
+const KIND={card:'카드 할인',app:'앱 쿠폰',brand:'브랜드 할인'};
+const D=new Date(),TODAY=`${D.getFullYear()}-${String(D.getMonth()+1).padStart(2,'0')}-${String(D.getDate()).padStart(2,'0')}`;
+const ended=p=>!!p.until&&String(p.until)<TODAY;
+const $=s=>document.querySelector(s);
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let cfg=load('ppr.cfg',{menu:0,qty:1,cards:['신한카드','삼성카드'],mems:['쿠팡 와우'],fees:{},coupons:{}});
+// shared: GitHub의 할인 데이터(없으면 기본 데이터) / mine: 이 브라우저에만 저장
+let shared=SAMPLE.map(p=>({...p}));
+let mine=load('ppr.mine',null);
+if(!mine){
+ const p2=load('ppr.promos2',null);
+ mine=p2?p2.filter(p=>p.t==='mine'):load('ppr.promos',[]).filter(p=>!OLDNOTES.includes(p.note)).map(p=>({...p,t:'mine',brand:p.kind==='brand'?p.brand||'BHC':undefined}));
+}
+let promos=[];
+const sync=()=>{promos=shared.concat(mine.map(p=>({...p,t:'mine'})))};
+sync();
+let feed=[],live='wait',liveAt='';
+if(cfg.ex===undefined)cfg.ex=false;
+if(Array.isArray(cfg.mems))cfg.mems=cfg.mems.map(m=>m==='요기패스X'?'요기패스 Plus':m);
+if(!Array.isArray(cfg.addrs)||!cfg.addrs.length){cfg.addrs=[{id:'a1',name:'집',addr:'',fees:cfg.fees||{},coupons:cfg.coupons||{}}];cfg.cur='a1'}
+delete cfg.fees;delete cfg.coupons;
+const A=()=>cfg.addrs.find(x=>x.id===cfg.cur)||cfg.addrs[0];
+const on=p=>!ended(p)&&(p.t!=='ex'||cfg.ex);
+if(!(cfg.brand>=0&&cfg.brand<BRANDS.length))cfg.brand=0;
+if(!BRANDS[cfg.brand].m[cfg.menu])cfg.menu=0;
+
+if(!cfg.px||typeof cfg.px!=='object')cfg.px={};
+if(cfg.mode!=='p')cfg.mode='d';
+const PICK=()=>cfg.mode==='p';
+const PK=(b=cfg.brand,i=cfg.menu)=>BRANDS[b].n+'|'+BRANDS[b].m[i][0];
+const price=(b=cfg.brand,i=cfg.menu)=>cfg.px[PK(b,i)]??BRANDS[b].m[i][1];
+const disc=(p,base)=>base<(+p.min||0)?0:p.type==='pct'?Math.min(Math.floor(base*(+p.v||0)/100),+p.cap||Infinity):(+p.v||0);
+
+const tg=p=>p.t==='tip'?' (제보)':p.t==='ex'?' (예시)':'';
+function calc(){
+ const B=BRANDS[cfg.brand],mp=price();
+ return APPS.map(a=>{
+  const menu=(mp+a.adj)*cfg.qty;
+  const pick=PICK();
+  const fee0=pick?0:A().fees[a.id]??a.fee;
+  const memOn=a.mem&&cfg.mems.includes(a.mem);
+  const fee=memOn?0:fee0;
+  const ps=promos.filter(p=>p.app===a.id&&on(p));
+  const lines=[['메뉴 '+won(menu)],[pick?'포장 · 배달비 없음':memOn?'배달비 0원 ('+a.mem+')':'배달비 '+won(fee)]];
+  let sub=menu;
+  const br=ps.filter(p=>p.kind==='brand'&&p.brand===B.n).map(p=>[disc(p,menu),p]).sort((x,y)=>y[0]-x[0])[0];
+  if(br&&br[0]){sub-=br[0];lines.push(['브랜드 −'+won(br[0])+tg(br[1]),1])}
+  if(pick&&memOn&&a.pk){const v=Math.floor(menu*a.pk/100);sub-=v;lines.push([a.mem+' 포장 '+a.pk+'% −'+won(v),1])}
+  const spk=pick?+(A().pks||{})[a.id]||0:0;
+  if(spk){sub-=spk;lines.push(['가게 포장 할인 −'+won(spk),1])}
+  const mine=+A().coupons[a.id]||0;
+  const ap=ps.filter(p=>p.kind==='app').map(p=>[disc(p,sub),p]).sort((x,y)=>y[0]-x[0])[0];
+  const apv=ap?ap[0]:0;
+  if(mine||apv){const v=Math.max(mine,apv);sub-=v;lines.push([(mine>=apv?'내 쿠폰':'앱 쿠폰')+' −'+won(v)+(mine>=apv?'':tg(ap[1])),1])}
+  let pay=Math.max(0,sub+fee);
+  const cd=ps.filter(p=>p.kind==='card'&&cfg.cards.includes(p.card)).map(p=>[disc(p,pay),p]).sort((x,y)=>y[0]-x[0])[0];
+  let card=null;
+  if(cd&&cd[0]){pay-=cd[0];card=cd[1].card;lines.push([card+' −'+won(cd[0])+tg(cd[1]),1])}
+  return {a,total:pay,list:menu+fee0,lines,card};
+ }).sort((x,y)=>x.total-y.total);
+}
+
+function render(){
+ const r=calc(),max=Math.max(...r.map(x=>x.list)),b=r[0],w=r[r.length-1];
+ const B=BRANDS[cfg.brand],[mn]=B.m[cfg.menu];
+ $('#win').innerHTML=`<div>${PICK()?'포장':esc(A().name)+' 배달'} · ${esc(B.n)} ${esc(mn)} ${cfg.qty}${B.u} 최저가</div><b>${esc(b.a.name)}${b.card?' + '+esc(b.card):''} · ${won(b.total)}</b><div>가장 비싼 곳보다 <span>${won(w.total-b.total)}</span> 아껴요</div>`;
+ $('#rank').innerHTML=r.map((x,i)=>`<li class="r${i?'':' top'}"><div class="rh"><span class="no">${i+1}</span><span class="nm">${esc(x.a.name)}</span><span class="pr">${won(x.total)}</span></div><div class="track"><i style="width:${(x.total/max*100).toFixed(1)}%"></i></div><div class="chips">${x.lines.map(l=>`<s${l[1]?' class="m"':''}>${esc(l[0])}</s>`).join('')}</div><a class="go" href="${x.a.url}" target="_blank" rel="noopener">${esc(x.a.name)}에서 주문하기 →</a></li>`).join('');
+ $('#promos').innerHTML=promos.map((p,i)=>`<tr class="${on(p)?'':'off'}"><td><span class="tag ${ended(p)?'end':esc(p.t||'mine')}">${ended(p)?'기간 종료':TAG[p.t]||'내가 추가'}</span></td><td>${esc(APPS.find(a=>a.id===p.app)?.name||p.app)}</td><td>${KIND[p.kind]||''}</td><td>${p.kind==='card'?esc(p.card):p.kind==='brand'?esc(p.brand)+' 주문':'누구나'}</td><td>${p.type==='pct'?esc(p.v)+'%'+(p.cap?' (최대 '+won(+p.cap)+')':''):won(+p.v)}</td><td>${won(+p.min||0)}</td><td>${esc(p.note||'')}${/^https:\/\//.test(p.src||'')?` <a href="${esc(p.src)}" target="_blank" rel="noopener">출처</a>`:''}</td><td>${p.until?'~'+esc(p.until.slice(5).replace('-','/')):p.t==='tip'?'확인 필요':'상시'}</td><td>${p.t==='mine'?`<button class="x" data-del="${i-shared.length}" type="button" aria-label="삭제">삭제</button>`:''}</td></tr>`).join('');
+ save('ppr.cfg',cfg);save('ppr.mine',mine);
+ renderFeed();renderNear();
+}
+
+const FK={new:'새 할인',end:'종료',fix:'정정',info:'알림'};
+function renderFeed(){
+ const L=$('#live');
+ L.className='live'+(live==='on'?' on':'');
+ L.textContent=live==='on'?'최신 데이터'+(liveAt?' · 갱신 '+liveAt:'')+(checked?' · 확인 '+checked:''):live==='off'?'데이터를 못 받았어요 · 저장된 데이터로 계산 중':'불러오는 중…';
+ $('#feed').innerHTML=feed.length?feed.map(f=>`<li class="k-${esc(f.kind||'info')}"><time>${esc(f.at||'')}</time><div><b>${esc(FK[f.kind]||'알림')}</b> ${esc(f.text||'')}${/^https:\/\//.test(f.src||'')?` <a href="${esc(f.src)}" target="_blank" rel="noopener">출처</a>`:''}</div></li>`).join(''):`<li>${live==='off'?'인터넷 연결을 확인하고 새로고침을 눌러 주세요.':'아직 업데이트가 없어요.'}</li>`;
+}
+
+let near=load('ppr.near',[]);
+function renderNear(){
+ const box=$('#near-box');
+ if(!near.length){$('#near').innerHTML='';return}
+ const act=promos.filter(p=>p.kind==='brand'&&on(p));
+ $('#near').innerHTML=near.map(n=>{
+  const by={};(n.stores||[]).forEach(s=>{(by[s.brand]=by[s.brand]||[]).push(s)});
+  const rows=Object.keys(by).map(b=>{const s=by[b][0],deal=act.filter(p=>p.brand===b);
+   const bi=BRANDS.findIndex(x=>x.n===b);
+   return `<li><div class="nb"><b>${esc(b)}</b> <span>${by[b].length}곳 · 가장 가까운 ${esc(s.name)} ${(s.dist/1000).toFixed(1)}km</span></div>${deal.length?`<div class="nd">${deal.map(p=>`${esc(APPS.find(a=>a.id===p.app)?.name||'')} ${p.type==='pct'?esc(p.v)+'%':won(+p.v)} 할인${p.t==='tip'?' (제보)':''}`).join(' · ')}</div>`:''}${bi>=0?`<button class="ghost sm" type="button" data-brand="${bi}">이 브랜드로 비교</button>`:''}</li>`}).join('');
+  return `<h3>${esc(n.label)} 주변 ${((+n.radius||2000)/1000)}km · 프랜차이즈 ${(n.stores||[]).length}곳</h3><p class="note">${esc(n.at||'')} 기준 · 카카오 로컬 검색</p><ul class="nl">${rows||'<li>찾은 매장이 없어요.</li>'}</ul>`;
+ }).join('');
+}
+
+const DATA=['https://raw.githubusercontent.com/swhong07/delivery-deal-updater/refs/heads/main/data/deals.json','https://raw.githubusercontent.com/swhong07/delivery-deal-updater/refs/heads/claude/deal-data/data/deals.json'];
+let checked='';
+const hm=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function apply(d){
+ if(Array.isArray(d.promos)&&d.promos.length)shared=d.promos.map(p=>({...p}));
+ feed=(Array.isArray(d.updates)?d.updates:[]).slice().sort((x,y)=>String(y.at||'').localeCompare(String(x.at||''))).slice(0,20);
+ liveAt=String(d.updatedAt||'');
+}
+async function pull(){
+ const got=[];
+ for(const u of DATA){try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(r.ok)got.push(await r.json())}catch(e){}}
+ if(!got.length)throw new Error('none');
+ got.sort((x,y)=>String(y.updatedAt||'').localeCompare(String(x.updatedAt||'')));
+ return got[0];
+}
+async function refresh(){
+ const b=$('#refresh');b.disabled=true;b.textContent='불러오는 중…';
+ try{const d=await pull();save('ppr.data',d);apply(d);live='on';checked=hm();sync();render()}
+ catch(e){if(live!=='on')live='off';checked='실패'}
+ b.disabled=false;b.textContent='새로고침';renderFeed();
+}
+function connect(){const c=load('ppr.data',null);if(c){apply(c);sync();render()}refresh()}
+
+const KB={'BHC':['bhc치킨',['bhc']],'BBQ':['BBQ치킨',['bbq']],'교촌치킨':['교촌치킨',['교촌']],'굽네치킨':['굽네치킨',['굽네']],'처갓집양념치킨':['처갓집양념치킨',['처갓집']],'도미노피자':['도미노피자',['도미노']],'피자헛':['피자헛',['피자헛']],'버거킹':['버거킹',['버거킹']],'푸라닭':['푸라닭치킨',['푸라닭']],'노랑통닭':['노랑통닭',['노랑통닭']],'네네치킨':['네네치킨',['네네']],'멕시카나':['멕시카나치킨',['멕시카나']],'자담치킨':['자담치킨',['자담']],'호식이두마리치킨':['호식이두마리치킨',['호식이']],'파파존스':['파파존스',['파파존스']],'미스터피자':['미스터피자',['미스터피자']],'피자알볼로':['피자알볼로',['알볼로']],'맥도날드':['맥도날드',['맥도날드']],'롯데리아':['롯데리아',['롯데리아']],'맘스터치':['맘스터치',['맘스터치']],'KFC':['KFC',['kfc']],'원할머니보쌈족발':['원할머니보쌈족발',['원할머니']],'가장맛있는족발':['가장맛있는족발',['가장맛있는족발']],'족발야시장':['족발야시장',['족발야시장']],'동대문엽기떡볶이':['동대문엽기떡볶이',['엽기떡볶이']],'신전떡볶이':['신전떡볶이',['신전']],'배떡':['배떡',['배떡']],'청년다방':['청년다방',['청년다방']]};
+const SKIPN=/스카이돔|\d루|외야|\d층|주차장/;
+async function kget(key,path,q){
+ const r=await fetch('https://dapi.kakao.com'+path+'?'+new URLSearchParams(q),{headers:{Authorization:'KakaoAK '+key}});
+ if(!r.ok)throw new Error(r.status===401?'키가 맞지 않아요':r.status===403?'카카오맵 사용 설정이 꺼져 있어요':'카카오 오류 '+r.status);
+ return r.json();
+}
+async function findNear(){
+ const key=$('#kkey').value.trim(),x=A(),m=$('#near-msg'),b=$('#near-go');
+ save('ppr.kakao',key);
+ if(!key){m.textContent='카카오 REST API 키를 먼저 넣어 주세요.';return}
+ if(!x.addr){m.textContent='오른쪽 배달 주소에서 도로명 주소가 있는 주소를 골라 주세요.';return}
+ b.disabled=true;m.textContent='찾는 중… (30초쯤 걸려요)';
+ try{
+  let g=(await kget(key,'/v2/local/search/address.json',{query:x.addr})).documents;
+  if(!g.length)g=(await kget(key,'/v2/local/search/keyword.json',{query:x.addr})).documents;
+  if(!g.length)throw new Error('주소를 찾지 못했어요');
+  const {x:lx,y:ly}=g[0],stores=[];
+  for(const [brand,[q,must]] of Object.entries(KB)){
+   const d=(await kget(key,'/v2/local/search/keyword.json',{query:q,x:lx,y:ly,radius:2000,sort:'distance',size:15})).documents;
+   for(const p of d){const n=p.place_name;if(!must.some(w=>n.toLowerCase().includes(w))||SKIPN.test(n))continue;
+    stores.push({brand,name:n,dist:+p.distance||0,road:p.road_address_name||p.address_name||'',url:p.place_url||''})}
+  }
+  stores.sort((a,b)=>a.dist-b.dist);
+  const d=new Date(),at=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+hm();
+  near=[{label:x.name,radius:2000,at,stores}];save('ppr.near',near);renderNear();
+  m.textContent=x.name+' 주변에서 '+stores.length+'곳을 찾았어요.';
+ }catch(e){m.textContent='찾지 못했어요: '+e.message}
+ b.disabled=false;
+}
+
+function fillAddr(){
+ const x=A();
+ $('#addr').innerHTML=cfg.addrs.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('');
+ $('#addr').value=x.id;
+ $('#addr-del').hidden=cfg.addrs.length<2;
+ $('#addr-full').textContent=x.addr?x.addr:'주소를 아직 입력하지 않았어요. 아래에서 추가하거나 이 주소의 배달비만 입력해도 돼요.';
+ x.pks=x.pks||{};
+ $('#appin-h').textContent=PICK()?'앱별 가게 포장 할인과 보유 쿠폰':'앱별 배달비와 보유 쿠폰 (선택한 주소 기준)';
+ $('#appin').innerHTML=APPS.map(a=>`<fieldset><legend>${a.name}</legend>${PICK()?`<label class="f">가게 포장 할인<input id="pk-${a.id}" data-pk="${a.id}" type="number" inputmode="numeric" min="0" step="500" placeholder="0" value="${x.pks[a.id]||''}"></label>`:`<label class="f">배달비<input id="fee-${a.id}" data-fee="${a.id}" type="number" inputmode="numeric" min="0" step="500" value="${x.fees[a.id]??a.fee}"></label>`}<label class="f">보유 쿠폰<input id="cp-${a.id}" data-cp="${a.id}" type="number" inputmode="numeric" min="0" step="500" placeholder="0" value="${x.coupons[a.id]||''}"></label></fieldset>`).join('');
+}
+
+function fillMenu(){
+ const B=BRANDS[cfg.brand];
+ $('#cat').value=B.c;
+ $('#brand').innerHTML=BRANDS.map((b,i)=>b.c===B.c?`<option value="${i}">${esc(b.n)}</option>`:'').join('');
+ $('#brand').value=cfg.brand;
+ $('#menu').innerHTML=B.m.map((m,i)=>`<option value="${i}">${esc(m[0])} (${won(price(cfg.brand,i))}${cfg.px[PK(cfg.brand,i)]!==undefined||m[2]===1?'':m[2]===2?' · 참고가':' · 추정'})</option>`).join('');
+ $('#menu').value=cfg.menu;
+ fillPrice();
+}
+function fillPrice(){
+ const m=BRANDS[cfg.brand].m[cfg.menu],own=cfg.px[PK()]!==undefined;
+ $('#price').value=price();
+ $('#pnote').innerHTML=own?`내가 입력한 가격이에요 (원래 ${won(m[1])}). <button type="button" id="px-reset">되돌리기</button>`:m[2]===2?`${esc(m[3])} 우리 동네 가게 가격으로 고치면 저장돼요.`:m[2]?'공식 홈페이지·기사로 확인한 가격이에요. 배달앱 가격은 매장마다 조금 다를 수 있어요.':'추정 가격이에요. 배달앱에서 본 가격으로 고치면 이 브라우저에 저장돼요.';
+}
+
+function setup(){
+ $('#a-brand').innerHTML=BRANDS.map(b=>`<option>${b.n}</option>`).join('');
+ $('#cat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+ fillMenu();$('#qty').value=cfg.qty;$('#mode').value=cfg.mode;
+ $('#cards').innerHTML=CARDS.map(c=>`<label><input type="checkbox" value="${c}" ${cfg.cards.includes(c)?'checked':''}>${c}</label>`).join('');
+ $('#mems').innerHTML=APPS.filter(a=>a.mem).map(a=>`<label><input type="checkbox" value="${a.mem}" ${cfg.mems.includes(a.mem)?'checked':''}>${a.mem}</label>`).join('');
+ fillAddr();
+ $('#a-app').innerHTML=APPS.map(a=>`<option value="${a.id}">${a.name}</option>`).join('');
+ $('#a-card').innerHTML=CARDS.map(c=>`<option>${c}</option>`).join('');
+}
+
+setup();render();
+$('#brand').addEventListener('change',e=>{cfg.brand=+e.target.value;cfg.menu=0;fillMenu();render()});
+$('#menu').addEventListener('change',e=>{cfg.menu=+e.target.value;fillPrice();render()});
+$('#cat').addEventListener('change',e=>{cfg.brand=BRANDS.findIndex(b=>b.c===e.target.value);cfg.menu=0;fillMenu();render()});
+$('#price').addEventListener('change',e=>{const v=Math.round(+e.target.value);if(v>0&&v!==BRANDS[cfg.brand].m[cfg.menu][1])cfg.px[PK()]=v;else delete cfg.px[PK()];fillMenu();render()});
+$('#pnote').addEventListener('click',e=>{if(e.target.id==='px-reset'){delete cfg.px[PK()];fillMenu();render()}});
+$('#qty').addEventListener('change',e=>{cfg.qty=+e.target.value;render()});
+$('#cards').addEventListener('change',()=>{cfg.cards=[...document.querySelectorAll('#cards input:checked')].map(i=>i.value);render()});
+$('#mems').addEventListener('change',()=>{cfg.mems=[...document.querySelectorAll('#mems input:checked')].map(i=>i.value);render()});
+$('#appin').addEventListener('input',e=>{const t=e.target,x=A();if(t.dataset.fee){if(t.value==='')delete x.fees[t.dataset.fee];else x.fees[t.dataset.fee]=Math.max(0,+t.value)}if(t.dataset.cp)x.coupons[t.dataset.cp]=Math.max(0,+t.value||0);if(t.dataset.pk){x.pks=x.pks||{};x.pks[t.dataset.pk]=Math.max(0,+t.value||0)}render()});
+$('#mode').addEventListener('change',e=>{cfg.mode=e.target.value;fillAddr();render()});
+$('#addr').addEventListener('change',e=>{cfg.cur=e.target.value;fillAddr();render()});
+$('#addr-del').addEventListener('click',()=>{if(cfg.addrs.length<2)return;cfg.addrs=cfg.addrs.filter(x=>x.id!==cfg.cur);cfg.cur=cfg.addrs[0].id;fillAddr();render()});
+$('#addf2').addEventListener('submit',e=>{e.preventDefault();const n=$('#ad-name').value.trim(),ad=$('#ad-addr').value.trim();if(!n&&!ad)return;
+ const id='a'+Date.now();cfg.addrs.push({id,name:n||'주소 '+(cfg.addrs.length+1),addr:ad,fees:{...A().fees},coupons:{}});cfg.cur=id;
+ $('#ad-name').value='';$('#ad-addr').value='';fillAddr();render()});
+$('#promos').addEventListener('click',e=>{const i=e.target.dataset.del;if(i!==undefined){mine.splice(+i,1);sync();render()}});
+$('#a-kind').addEventListener('change',e=>{$('#a-card').disabled=e.target.value!=='card';$('#a-brand').disabled=e.target.value!=='brand'});
+$('#addf').addEventListener('submit',e=>{e.preventDefault();const k=$('#a-kind').value,v=+$('#a-v').value;if(!(v>0))return;
+ mine.push({t:'mine',until:$('#a-until').value||undefined,app:$('#a-app').value,kind:k,card:k==='card'?$('#a-card').value:undefined,brand:k==='brand'?$('#a-brand').value:undefined,type:$('#a-type').value,v,cap:+$('#a-cap').value||undefined,min:+$('#a-min').value||0,note:$('#a-note').value.trim()});
+ $('#a-note').value='';sync();render()});
+$('#reset').addEventListener('click',()=>{mine=[];sync();render()});
+$('#ex').checked=!!cfg.ex;
+$('#ex').addEventListener('change',e=>{cfg.ex=e.target.checked;render()});
+$('#refresh').addEventListener('click',refresh);
+$('#kkey').value=load('ppr.kakao','');
+$('#near-go').addEventListener('click',findNear);
+$('#near').addEventListener('click',e=>{const b=e.target.dataset.brand;if(b===undefined)return;cfg.brand=+b;cfg.menu=0;fillMenu();render();window.scrollTo({top:0,behavior:'smooth'})});
+connect();
+}
+</script>
+</body>
+</html>

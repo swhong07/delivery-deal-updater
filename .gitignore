@@ -6,3 +6,5 @@ op.json
 tools/op.json
 *.txt
 __pycache__/
+node_modules/
+app/android/
