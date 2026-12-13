@@ -81,6 +81,7 @@ a{color:var(--red)}
 .nb span{color:var(--mute);font-size:14px}
 .nd{color:var(--red);font-weight:700;font-size:14px}
 button.sm{min-height:40px;padding:4px 12px;justify-self:start;font-size:14px}
+.have{display:inline-flex;gap:4px;align-items:center;font-weight:700;margin-right:4px}
 .addr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .addr select{flex:1;min-width:160px}
 .addf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:8px;align-items:end;margin-top:6px}
@@ -185,7 +186,7 @@ button.sm{min-height:40px;padding:4px 12px;justify-self:start;font-size:14px}
 </ul>
 <h3>계산 규칙</h3>
 <p class="note" style="font-size:15px">포장을 고르면 배달비가 빠지고, 요기패스 Plus 회원은 포장 5% 할인(<a href="https://www.asiatime.co.kr/article/20261201500059" target="_blank" rel="noopener">아시아타임즈</a>)이 붙어요. 가게마다 다른 포장 할인은 직접 입력해 주세요. 쿠팡 와우 포장 할인은 공식 출처를 찾지 못해 넣지 않았고, 앱 쿠폰과 카드 할인은 포장에도 똑같이 적용된다고 가정해요.</p>
-<p class="note" style="font-size:15px">최종가 = 메뉴가 × 수량 + 배달비(멤버십이면 0원) − 브랜드 할인 − 앱 쿠폰(보유 쿠폰과 앱 쿠폰 중 큰 것 하나) − 카드 할인(내 카드 중 가장 큰 것 하나). 카드 할인의 최소주문과 정률 계산은 쿠폰을 뺀 결제금액 기준이에요. 실제 중복 규칙은 앱마다 다를 수 있어요.</p>
+<p class="note" style="font-size:15px"><b>기본 계산에는 누구나 바로 받는 확인된 할인만 들어가요.</b> 따로 받아야 하는 쿠폰과 제보 할인은 "쿠폰 받으면 −얼마 더"로만 보여주고, 아래 할인 표에서 "받았어요"를 체크해야 계산에 넣어요. 배달비를 입력하지 않은 앱은 예시값으로 계산해요. 최종가 = 메뉴가 × 수량 + 배달비(멤버십이면 0원) − 브랜드 할인 − 앱 쿠폰(보유 쿠폰과 앱 쿠폰 중 큰 것 하나) − 카드 할인(내 카드 중 가장 큰 것 하나). 카드 할인의 최소주문과 정률 계산은 쿠폰을 뺀 결제금액 기준이에요. 실제 중복 규칙은 앱마다 다를 수 있어요.</p>
 </div></section>
 </main>
 
@@ -231,9 +232,9 @@ const BRANDS=[
 const CARDS=['신한 SOL페이','신한카드','삼성카드','현대카드','KB국민카드','하나카드','우리카드','롯데카드','NH농협카드','BC카드'];
 // t: real 기사·공식 확인 / tip 커뮤니티 제보 / ex 예시 / mine 내가 추가
 const SAMPLE=[
- {id:'dd-lotteon',t:'real',app:'dd',kind:'app',type:'amt',v:3000,min:15000,until:'2026-12-31',note:'롯데온 이용 고객에게 주는 땡겨요 쿠폰 (롯데온에서 받기). 금액은 데일리안 기사 기준',src:'https://www.fnnews.com/news/202611250915365035'},
+ {id:'dd-lotteon',t:'real',need:'롯데온에서 땡겨요 쿠폰 받기',app:'dd',kind:'app',type:'amt',v:3000,min:15000,until:'2026-12-31',note:'롯데온 이용 고객에게 주는 땡겨요 쿠폰 (롯데온에서 받기). 금액은 데일리안 기사 기준',src:'https://www.fnnews.com/news/202611250915365035'},
  {id:'dd-solpay',t:'tip',app:'dd',kind:'card',card:'신한 SOL페이',type:'amt',v:1000,min:0,note:'SOL페이 결제 시 1~2천원 추가 할인 (낮은 값으로 계산, 조건 미확인)',src:'https://bbs.ruliweb.com/mobile/board/1020/read/109820'},
- {id:'dd-bhc6000',t:'tip',app:'dd',kind:'brand',brand:'BHC',type:'amt',v:6000,min:0,until:'2026-12-18',note:'신한 SOL 앱에서 받는 BHC 6천원 쿠폰. 12/12 게시, 쿠폰 기간 1주일(글 기준), 최소주문 미확인',src:'https://bbs.ruliweb.com/mobile/board/1020/read/109820'},
+ {id:'dd-bhc6000',t:'tip',need:'신한 SOL 앱에서 BHC 쿠폰 받기',app:'dd',kind:'brand',brand:'BHC',type:'amt',v:6000,min:0,until:'2026-12-18',note:'신한 SOL 앱에서 받는 BHC 6천원 쿠폰. 12/12 게시, 쿠폰 기간 1주일(글 기준), 최소주문 미확인',src:'https://bbs.ruliweb.com/mobile/board/1020/read/109820'},
  {t:'ex',app:'ce',kind:'card',card:'삼성카드',type:'amt',v:3000,min:20000,note:'삼성카드 결제 할인'},
  {t:'ex',app:'bm',kind:'card',card:'현대카드',type:'amt',v:3000,min:20000,note:'현대카드 결제 할인'},
  {t:'ex',app:'bm',kind:'card',card:'KB국민카드',type:'pct',v:10,cap:3000,min:15000,note:'국민카드 10% 할인'},
@@ -264,6 +265,10 @@ const sync=()=>{promos=shared.concat(mine.map(p=>({...p,t:'mine'})))};
 sync();
 let feed=[],live='wait',liveAt='';
 if(cfg.ex===undefined)cfg.ex=false;
+if(!Array.isArray(cfg.have))cfg.have=[];
+// 기본 계산은 누구나 바로 받는 확인된 할인만. 따로 받아야 하는 쿠폰·제보 할인은 '받았어요'를 체크해야 계산해요.
+const NEED=p=>p.need||(p.t==='tip'?'제보된 할인이라 앱에서 직접 확인':'');
+const got=p=>!NEED(p)||cfg.have.includes(p.id);
 if(Array.isArray(cfg.mems))cfg.mems=cfg.mems.map(m=>m==='요기패스X'?'요기패스 Plus':m);
 if(!Array.isArray(cfg.addrs)||!cfg.addrs.length){cfg.addrs=[{id:'a1',name:'집',addr:'',fees:cfg.fees||{},coupons:cfg.coupons||{}}];cfg.cur='a1'}
 delete cfg.fees;delete cfg.coupons;
@@ -288,8 +293,9 @@ function calc(){
   const fee0=pick?0:A().fees[a.id]??a.fee;
   const memOn=a.mem&&cfg.mems.includes(a.mem);
   const fee=memOn?0:fee0;
-  const ps=promos.filter(p=>p.app===a.id&&on(p));
-  const lines=[['메뉴 '+won(menu)],[pick?'포장 · 배달비 없음':memOn?'배달비 0원 ('+a.mem+')':'배달비 '+won(fee)]];
+  const ps=promos.filter(p=>p.app===a.id&&on(p)&&got(p));
+  const can=promos.filter(p=>p.app===a.id&&on(p)&&!got(p)&&(p.kind==='app'||(p.kind==='brand'&&p.brand===B.n)||(p.kind==='card'&&cfg.cards.includes(p.card))));
+  const lines=[['메뉴 '+won(menu)],[pick?'포장 · 배달비 없음':memOn?'배달비 0원 ('+a.mem+')':'배달비 '+won(fee)+(A().fees[a.id]===undefined?' (예시값, 내 배달비 넣기)':'')]];
   let sub=menu;
   const br=ps.filter(p=>p.kind==='brand'&&p.brand===B.n).map(p=>[disc(p,menu),p]).sort((x,y)=>y[0]-x[0])[0];
   if(br&&br[0]){sub-=br[0];lines.push(['브랜드 −'+won(br[0])+tg(br[1]),1])}
@@ -304,6 +310,7 @@ function calc(){
   const cd=ps.filter(p=>p.kind==='card'&&cfg.cards.includes(p.card)).map(p=>[disc(p,pay),p]).sort((x,y)=>y[0]-x[0])[0];
   let card=null;
   if(cd&&cd[0]){pay-=cd[0];card=cd[1].card;lines.push([card+' −'+won(cd[0])+tg(cd[1]),1])}
+  can.forEach(p=>lines.push(['쿠폰 받으면 −'+(p.type==='pct'?esc(p.v)+'%':won(+p.v))+' 더 ('+NEED(p)+')',0]));
   return {a,total:pay,list:menu+fee0,lines,card};
  }).sort((x,y)=>x.total-y.total);
 }
@@ -313,7 +320,7 @@ function render(){
  const B=BRANDS[cfg.brand],[mn]=B.m[cfg.menu];
  $('#win').innerHTML=`<div>${PICK()?'포장':esc(A().name)+' 배달'} · ${esc(B.n)} ${esc(mn)} ${cfg.qty}${B.u} 최저가</div><b>${esc(b.a.name)}${b.card?' + '+esc(b.card):''} · ${won(b.total)}</b><div>가장 비싼 곳보다 <span>${won(w.total-b.total)}</span> 아껴요</div>`;
  $('#rank').innerHTML=r.map((x,i)=>`<li class="r${i?'':' top'}"><div class="rh"><span class="no">${i+1}</span><span class="nm">${esc(x.a.name)}</span><span class="pr">${won(x.total)}</span></div><div class="track"><i style="width:${(x.total/max*100).toFixed(1)}%"></i></div><div class="chips">${x.lines.map(l=>`<s${l[1]?' class="m"':''}>${esc(l[0])}</s>`).join('')}</div><a class="go" href="${x.a.url}" target="_blank" rel="noopener">${esc(x.a.name)}에서 주문하기 →</a></li>`).join('');
- $('#promos').innerHTML=promos.map((p,i)=>`<tr class="${on(p)?'':'off'}"><td><span class="tag ${ended(p)?'end':esc(p.t||'mine')}">${ended(p)?'기간 종료':TAG[p.t]||'내가 추가'}</span></td><td>${esc(APPS.find(a=>a.id===p.app)?.name||p.app)}</td><td>${KIND[p.kind]||''}</td><td>${p.kind==='card'?esc(p.card):p.kind==='brand'?esc(p.brand)+' 주문':'누구나'}</td><td>${p.type==='pct'?esc(p.v)+'%'+(p.cap?' (최대 '+won(+p.cap)+')':''):won(+p.v)}</td><td>${won(+p.min||0)}</td><td>${esc(p.note||'')}${/^https:\/\//.test(p.src||'')?` <a href="${esc(p.src)}" target="_blank" rel="noopener">출처</a>`:''}</td><td>${p.until?'~'+esc(p.until.slice(5).replace('-','/')):p.t==='tip'?'확인 필요':'상시'}</td><td>${p.t==='mine'?`<button class="x" data-del="${i-shared.length}" type="button" aria-label="삭제">삭제</button>`:''}</td></tr>`).join('');
+ $('#promos').innerHTML=promos.map((p,i)=>`<tr class="${on(p)?'':'off'}"><td><span class="tag ${ended(p)?'end':esc(p.t||'mine')}">${ended(p)?'기간 종료':TAG[p.t]||'내가 추가'}</span></td><td>${esc(APPS.find(a=>a.id===p.app)?.name||p.app)}</td><td>${KIND[p.kind]||''}</td><td>${p.kind==='card'?esc(p.card):p.kind==='brand'?esc(p.brand)+' 주문':'누구나'}</td><td>${p.type==='pct'?esc(p.v)+'%'+(p.cap?' (최대 '+won(+p.cap)+')':''):won(+p.v)}</td><td>${won(+p.min||0)}</td><td>${NEED(p)?`<label class="have"><input type="checkbox" data-have="${esc(p.id)}" ${cfg.have.includes(p.id)?'checked':''}> 받았어요</label> <b>조건:</b> ${esc(NEED(p))}. `:''}${esc(p.note||'')}${/^https:\/\//.test(p.src||'')?` <a href="${esc(p.src)}" target="_blank" rel="noopener">출처</a>`:''}</td><td>${p.until?'~'+esc(p.until.slice(5).replace('-','/')):p.t==='tip'?'확인 필요':'상시'}</td><td>${p.t==='mine'?`<button class="x" data-del="${i-shared.length}" type="button" aria-label="삭제">삭제</button>`:''}</td></tr>`).join('');
  save('ppr.cfg',cfg);save('ppr.mine',mine);
  renderFeed();renderNear();
 }
@@ -335,7 +342,7 @@ function renderNear(){
   const by={};(n.stores||[]).forEach(s=>{(by[s.brand]=by[s.brand]||[]).push(s)});
   const rows=Object.keys(by).map(b=>{const s=by[b][0],deal=act.filter(p=>p.brand===b);
    const bi=BRANDS.findIndex(x=>x.n===b);
-   return `<li><div class="nb"><b>${esc(b)}</b> <span>${by[b].length}곳 · 가장 가까운 ${esc(s.name)} ${(s.dist/1000).toFixed(1)}km</span></div>${deal.length?`<div class="nd">${deal.map(p=>`${esc(APPS.find(a=>a.id===p.app)?.name||'')} ${p.type==='pct'?esc(p.v)+'%':won(+p.v)} 할인${p.t==='tip'?' (제보)':''}`).join(' · ')}</div>`:''}${bi>=0?`<button class="ghost sm" type="button" data-brand="${bi}">이 브랜드로 비교</button>`:''}</li>`}).join('');
+   return `<li><div class="nb"><b>${esc(b)}</b> <span>${by[b].length}곳 · 가장 가까운 ${esc(s.name)} ${(s.dist/1000).toFixed(1)}km</span></div>${deal.length?`<div class="nd">${deal.map(p=>`${esc(APPS.find(a=>a.id===p.app)?.name||'')} ${p.type==='pct'?esc(p.v)+'%':won(+p.v)} 할인${p.t==='tip'?' (제보)':''}${got(p)?'':' (쿠폰 받아야 함)'}`).join(' · ')}</div>`:''}${bi>=0?`<button class="ghost sm" type="button" data-brand="${bi}">이 브랜드로 비교</button>`:''}</li>`}).join('');
   return `<h3>${esc(n.label)} 주변 ${((+n.radius||2000)/1000)}km · 프랜차이즈 ${(n.stores||[]).length}곳</h3><p class="note">${esc(n.at||'')} 기준 · 카카오 로컬 검색</p><ul class="nl">${rows||'<li>찾은 매장이 없어요.</li>'}</ul>`;
  }).join('');
 }
@@ -447,6 +454,7 @@ $('#addr-del').addEventListener('click',()=>{if(cfg.addrs.length<2)return;cfg.ad
 $('#addf2').addEventListener('submit',e=>{e.preventDefault();const n=$('#ad-name').value.trim(),ad=$('#ad-addr').value.trim();if(!n&&!ad)return;
  const id='a'+Date.now();cfg.addrs.push({id,name:n||'주소 '+(cfg.addrs.length+1),addr:ad,fees:{...A().fees},coupons:{}});cfg.cur=id;
  $('#ad-name').value='';$('#ad-addr').value='';fillAddr();render()});
+$('#promos').addEventListener('change',e=>{const id=e.target.dataset.have;if(id===undefined)return;cfg.have=e.target.checked?[...new Set([...cfg.have,id])]:cfg.have.filter(x=>x!==id);render()});
 $('#promos').addEventListener('click',e=>{const i=e.target.dataset.del;if(i!==undefined){mine.splice(+i,1);sync();render()}});
 $('#a-kind').addEventListener('change',e=>{$('#a-card').disabled=e.target.value!=='card';$('#a-brand').disabled=e.target.value!=='brand'});
 $('#addf').addEventListener('submit',e=>{e.preventDefault();const k=$('#a-kind').value,v=+$('#a-v').value;if(!(v>0))return;
