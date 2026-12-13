@@ -1,0 +1,8 @@
+kakao_key.txt
+tools/kakao_key.txt
+near.json
+tools/near.json
+op.json
+tools/op.json
+*.txt
+__pycache__/
