@@ -329,7 +329,7 @@ const FK={new:'새 할인',end:'종료',fix:'정정',info:'알림'};
 function renderFeed(){
  const L=$('#live');
  L.className='live'+(live==='on'?' on':'');
- L.textContent=live==='on'?'최신 데이터'+(liveAt?' · 갱신 '+liveAt:'')+(checked?' · 확인 '+checked:''):live==='off'?'데이터를 못 받았어요'+(checked?' · '+checked:'')+' · 저장된 데이터로 계산 중':'불러오는 중…';
+ L.textContent=live==='on'?'할인 조사 '+(liveAt?liveAt.slice(5,10).replace('-','/')+' '+liveAt.slice(11,16):'')+(checked?' · '+checked+'에 받아옴':'')+' · 조사는 매일 아침 7시':live==='off'?'데이터를 못 받았어요'+(checked?' · '+checked:'')+' · 저장된 데이터로 계산 중':'불러오는 중…';
  $('#feed').innerHTML=feed.length?feed.map(f=>`<li class="k-${esc(f.kind||'info')}"><time>${esc(f.at||'')}</time><div><b>${esc(FK[f.kind]||'알림')}</b> ${esc(f.text||'')}${/^https:\/\//.test(f.src||'')?` <a href="${esc(f.src)}" target="_blank" rel="noopener">출처</a>`:''}</div></li>`).join(''):`<li>${live==='off'?'인터넷 연결을 확인하고 새로고침을 눌러 주세요.':'아직 업데이트가 없어요.'}</li>`;
 }
 
