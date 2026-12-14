@@ -1,21 +1,6 @@
 {
- "updatedAt": "2026-12-14 23:41 (KST)",
+ "updatedAt": "2026-12-14 23:50 (KST)",
  "promos": [
-  {
-   "id": "dd-bhc6000",
-   "app": "dd",
-   "brand": "BHC",
-   "kind": "brand",
-   "min": 0,
-   "note": "신한 SOL 앱에서 받는 BHC 6천원 쿠폰. 12/12 게시, 쿠폰 기간 1주일(글 기준), 최소주문 미확인",
-   "seen": "2026-12-13",
-   "src": "https://bbs.ruliweb.com/mobile/board/1020/read/109820",
-   "t": "tip",
-   "type": "amt",
-   "until": "2026-12-18",
-   "v": 6000,
-   "need": "신한 SOL 앱에서 BHC 쿠폰 받기"
-  },
   {
    "id": "dd-lotteon",
    "app": "dd",
@@ -29,22 +14,15 @@
    "until": "2026-12-31",
    "v": 3000,
    "need": "롯데온에서 땡겨요 쿠폰 받기"
-  },
-  {
-   "id": "dd-solpay",
-   "app": "dd",
-   "card": "신한 SOL페이",
-   "kind": "card",
-   "min": 0,
-   "note": "SOL페이 결제 시 1~2천원 추가 할인 (낮은 값으로 계산, 조건 미확인)",
-   "seen": "2026-12-13",
-   "src": "https://bbs.ruliweb.com/mobile/board/1020/read/109820",
-   "t": "tip",
-   "type": "amt",
-   "v": 1000
   }
  ],
  "updates": [
+  {
+   "id": "u20261214-11",
+   "at": "2026-12-14 23:50",
+   "kind": "end",
+   "text": "땡겨요 BHC 6,000원 쿠폰(신한 SOL 앱)은 실제로 앱에 없어서 내렸어요. 같은 커뮤니티 글에서 나온 SOL페이 1,000원 할인도 확인되지 않아 함께 내렸어요."
+  },
   {
    "id": "u20261214-10",
    "at": "2026-12-14 23:41",

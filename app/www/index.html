@@ -182,7 +182,7 @@ button.sm{min-height:40px;padding:4px 12px;justify-self:start;font-size:14px}
 <li>배민(현대카드, KB국민카드)과 쿠팡이츠, 요기요의 12월 카드 할인은 공식 출처로 확인하지 못했어요. 그래서 이 앱들의 카드 할인은 넣지 않았어요. 출처가 확인되면 추가돼요.</li>
 <li>배민은 12월 31일까지 <a href="https://www.ftoday.co.kr/news/articleView.html?idxno=370894" target="_blank" rel="noopener">배짱할인</a>을 진행하지만, 할인은 주차별 특정 메뉴(버거 반값 등)에 붙어서 표에 넣지 않았어요.</li>
 <li>메뉴 가격: BHC 뿌링클 권장가 21,000원, 교촌 허니콤보와 BBQ 황금올리브는 23,000원이에요. BHC는 2025년부터 점주가 가격을 정해서 배달앱 가격이 매장마다 최대 2,000원 높을 수 있어요(<a href="https://biz.sbs.co.kr/amp/article/20000238754" target="_blank" rel="noopener">SBS Biz</a>). 나머지 메뉴 가격은 예시예요.</li>
-<li>업종별 주요 프랜차이즈 28개를 넣었어요. 메뉴 가격은 12월 14일에 다시 확인했어요. 표시가 없는 건 공식 홈페이지·기사로 확인한 가격이고, "참고가"는 지점 메뉴판이나 가격 정리 글 기준이라 우리 동네 가게와 1~3천 원 다를 수 있어요. 배달앱에서 본 가격으로 고쳐 쓰면 저장돼요. 확인한 가격: 맥도날드 빅맥 세트 7,600원(<a href="https://www.nongmin.com/article/20260219500320" target="_blank" rel="noopener">농민신문</a>), 엽기떡볶이 14,000원(2027년 7월 인상 예정, <a href="https://www.ytn.co.kr/_ln/0102_202606230912257575" target="_blank" rel="noopener">YTN</a>), 파파존스는 12월 14일부터 L 2,000원 인상(<a href="https://www.hankyung.com/article/202612085486g" target="_blank" rel="noopener">한국경제</a>).</li>
+<li>업종별 주요 프랜차이즈 28개를 넣었어요. 메뉴 가격은 12월 14일에 다시 확인했어요. 메뉴 옆 "약 ○○원"은 배달앱 가격 추정이에요(매장가 + 배달앱 추가금). 가게마다 1~3천 원 다를 수 있어요. 배달앱에서 본 가격으로 고쳐 쓰면 저장돼요. 확인한 가격: 맥도날드 빅맥 세트 7,600원(<a href="https://www.nongmin.com/article/20260219500320" target="_blank" rel="noopener">농민신문</a>), 엽기떡볶이 14,000원(2027년 7월 인상 예정, <a href="https://www.ytn.co.kr/_ln/0102_202606230912257575" target="_blank" rel="noopener">YTN</a>), 파파존스는 12월 14일부터 L 2,000원 인상(<a href="https://www.hankyung.com/article/202612085486g" target="_blank" rel="noopener">한국경제</a>).</li>
 </ul>
 <h3>계산 규칙</h3>
 <p class="note" style="font-size:15px">포장을 고르면 배달비가 빠지고, 요기패스 Plus 회원은 포장 5% 할인(<a href="https://www.asiatime.co.kr/article/20261201500059" target="_blank" rel="noopener">아시아타임즈</a>)이 붙어요. 가게마다 다른 포장 할인은 직접 입력해 주세요. 쿠팡 와우 포장 할인은 공식 출처를 찾지 못해 넣지 않았고, 앱 쿠폰과 카드 할인은 포장에도 똑같이 적용된다고 가정해요.</p>
@@ -232,9 +232,7 @@ const BRANDS=[
 const CARDS=['신한 SOL페이','신한카드','삼성카드','현대카드','KB국민카드','하나카드','우리카드','롯데카드','NH농협카드','BC카드'];
 // t: real 기사·공식 확인 / tip 커뮤니티 제보 / mine 내가 추가
 const SAMPLE=[
- {id:'dd-lotteon',t:'real',need:'롯데온에서 땡겨요 쿠폰 받기',app:'dd',kind:'app',type:'amt',v:3000,min:15000,until:'2026-12-31',note:'롯데온 이용 고객에게 주는 땡겨요 쿠폰 (롯데온에서 받기). 금액은 데일리안 기사 기준',src:'https://www.fnnews.com/news/202611250915365035'},
- {id:'dd-solpay',t:'tip',app:'dd',kind:'card',card:'신한 SOL페이',type:'amt',v:1000,min:0,note:'SOL페이 결제 시 1~2천원 추가 할인 (낮은 값으로 계산, 조건 미확인)',src:'https://bbs.ruliweb.com/mobile/board/1020/read/109820'},
- {id:'dd-bhc6000',t:'tip',need:'신한 SOL 앱에서 BHC 쿠폰 받기',app:'dd',kind:'brand',brand:'BHC',type:'amt',v:6000,min:0,until:'2026-12-18',note:'신한 SOL 앱에서 받는 BHC 6천원 쿠폰. 12/12 게시, 쿠폰 기간 1주일(글 기준), 최소주문 미확인',src:'https://bbs.ruliweb.com/mobile/board/1020/read/109820'}];
+ {id:'dd-lotteon',t:'real',need:'롯데온에서 땡겨요 쿠폰 받기',app:'dd',kind:'app',type:'amt',v:3000,min:15000,until:'2026-12-31',note:'롯데온 이용 고객에게 주는 땡겨요 쿠폰 (롯데온에서 받기). 금액은 데일리안 기사 기준',src:'https://www.fnnews.com/news/202611250915365035'}];
 const OLDNOTES=['신한카드 결제 할인','삼성카드 결제 할인','현대카드 결제 할인','국민카드 10% 할인','하나카드 결제 할인','주말 할인 쿠폰','bhc 브랜드 할인','교촌 브랜드 할인','굽네 브랜드 할인','도미노 20% 할인','BBQ 브랜드 할인','첫 주문 아닌 재주문 쿠폰'];
 const TAG={real:'확인됨',tip:'제보',mine:'내가 추가'};
 const KIND={card:'카드 할인',app:'앱 쿠폰',brand:'브랜드 할인'};
@@ -417,7 +415,7 @@ function fillMenu(){
  $('#cat').value=B.c;
  $('#brand').innerHTML=BRANDS.map((b,i)=>b.c===B.c?`<option value="${i}">${esc(b.n)}</option>`:'').join('');
  $('#brand').value=cfg.brand;
- $('#menu').innerHTML=B.m.map((m,i)=>`<option value="${i}">${esc(m[0])} (${won(price(cfg.brand,i))}${cfg.px[PK(cfg.brand,i)]!==undefined||m[2]===1?'':m[2]===2?' · 참고가':' · 추정'})</option>`).join('');
+ $('#menu').innerHTML=B.m.map((m,i)=>`<option value="${i}">${esc(m[0])} (${cfg.px[PK(cfg.brand,i)]!==undefined?won(price(cfg.brand,i))+' · 내가 넣은 가격':'약 '+won(price(cfg.brand,i))})</option>`).join('');
  $('#menu').value=cfg.menu;
  fillPrice();
 }
