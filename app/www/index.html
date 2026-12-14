@@ -112,7 +112,7 @@ button.sm{min-height:40px;padding:4px 12px;justify-self:start;font-size:14px}
 <label class="f">브랜드<select id="brand"></select></label>
 <label class="f">메뉴<select id="menu"></select></label>
 <label class="f">수량<select id="qty"><option>1</option><option>2</option><option>3</option></select></label>
-<label class="f">메뉴 가격<input id="price" type="number" inputmode="numeric" min="0" step="100" style="width:120px"></label>
+<label class="f">배달앱 메뉴 가격<input id="price" type="number" inputmode="numeric" min="0" step="100" style="width:120px"></label>
 </div>
 <p id="pnote" class="pnote"></p>
 </div></header>
@@ -186,7 +186,7 @@ button.sm{min-height:40px;padding:4px 12px;justify-self:start;font-size:14px}
 </ul>
 <h3>계산 규칙</h3>
 <p class="note" style="font-size:15px">포장을 고르면 배달비가 빠지고, 요기패스 Plus 회원은 포장 5% 할인(<a href="https://www.asiatime.co.kr/article/20261201500059" target="_blank" rel="noopener">아시아타임즈</a>)이 붙어요. 가게마다 다른 포장 할인은 직접 입력해 주세요. 쿠팡 와우 포장 할인은 공식 출처를 찾지 못해 넣지 않았고, 앱 쿠폰과 카드 할인은 포장에도 똑같이 적용된다고 가정해요.</p>
-<p class="note" style="font-size:15px"><b>기본 계산에는 누구나 바로 받는 확인된 할인만 들어가요.</b> 따로 받아야 하는 쿠폰과 제보 할인은 "쿠폰 받으면 −얼마 더"로만 보여주고, 아래 할인 표에서 "받았어요"를 체크해야 계산에 넣어요. 배달비를 입력하지 않은 앱은 예시값으로 계산해요. 최종가 = 메뉴가 × 수량 + 배달비(멤버십이면 0원) − 브랜드 할인 − 앱 쿠폰(보유 쿠폰과 앱 쿠폰 중 큰 것 하나) − 카드 할인(내 카드 중 가장 큰 것 하나). 카드 할인의 최소주문과 정률 계산은 쿠폰을 뺀 결제금액 기준이에요. 실제 중복 규칙은 앱마다 다를 수 있어요.</p>
+<p class="note" style="font-size:15px"><b>메뉴 가격은 배달앱 가격(매장가 + 이중가격 추가금)으로 계산해요.</b> 한국소비자연맹 조사에서 프랜차이즈는 모두 배달앱이 더 비쌌어요(메뉴당 400~3,500원). <b>기본 계산에는 누구나 바로 받는 확인된 할인만 들어가요.</b> 따로 받아야 하는 쿠폰과 제보 할인은 "쿠폰 받으면 −얼마 더"로만 보여주고, 아래 할인 표에서 "받았어요"를 체크해야 계산에 넣어요. 배달비를 입력하지 않은 앱은 예시값으로 계산해요. 최종가 = 메뉴가 × 수량 + 배달비(멤버십이면 0원) − 브랜드 할인 − 앱 쿠폰(보유 쿠폰과 앱 쿠폰 중 큰 것 하나) − 카드 할인(내 카드 중 가장 큰 것 하나). 카드 할인의 최소주문과 정률 계산은 쿠폰을 뺀 결제금액 기준이에요. 실제 중복 규칙은 앱마다 다를 수 있어요.</p>
 </div></section>
 </main>
 
@@ -281,7 +281,11 @@ if(!cfg.px||typeof cfg.px!=='object')cfg.px={};
 if(cfg.mode!=='p')cfg.mode='d';
 const PICK=()=>cfg.mode==='p';
 const PK=(b=cfg.brand,i=cfg.menu)=>BRANDS[b].n+'|'+BRANDS[b].m[i][0];
-const price=(b=cfg.brand,i=cfg.menu)=>cfg.px[PK(b,i)]??BRANDS[b].m[i][1];
+// 배달앱 가격 = 매장가 + 배달앱 추가금(이중가격제). 한국소비자연맹 조사(2026.11): 프랜차이즈 20곳 모두 배달앱이 더 비쌌고, 메뉴당 400~3,500원(1,000원이 가장 많음)
+const DUPC={'치킨':[2000,'치킨 가맹점 다수가 배달앱에서 2,000~3,000원 더 받아요(추정)'],'피자':[0,'공식 가격이 배달 주문 가격이에요'],'버거':[1000,'버거는 배달 메뉴를 따로 더 비싸게 받아요(메뉴당 약 1,000원 추정)'],'족발·보쌈':[2000,'배달앱에서 약 2,000원 더 받는 것으로 추정해요'],'떡볶이·분식':[1000,'배달앱에서 약 1,000원 더 받는 것으로 추정해요']};
+const DUPB={'BHC':[2000,'bhc 가맹점 상당수가 배달앱에서 2,000~3,000원 더 받아요(기사)'],'교촌치킨':[2000,'교촌 가맹점이 배달앱 가격을 2,000원 올렸어요(기사)'],'BBQ':[0,'BBQ는 본사 권장가를 유지한다고 밝혔어요(기사)'],'피자헛':[3000,'공식 가격이 포장가라 배달앱은 더 비싸요(약 3,000원 추정)']};
+const dup=(b=cfg.brand)=>DUPB[BRANDS[b].n]||DUPC[BRANDS[b].c]||[0,''];
+const price=(b=cfg.brand,i=cfg.menu)=>cfg.px[PK(b,i)]??BRANDS[b].m[i][1]+dup(b)[0];
 const disc=(p,base)=>base<(+p.min||0)?0:p.type==='pct'?Math.min(Math.floor(base*(+p.v||0)/100),+p.cap||Infinity):(+p.v||0);
 
 const tg=p=>p.t==='tip'?' (제보)':p.t==='ex'?' (예시)':'';
@@ -428,7 +432,8 @@ function fillMenu(){
 function fillPrice(){
  const m=BRANDS[cfg.brand].m[cfg.menu],own=cfg.px[PK()]!==undefined;
  $('#price').value=price();
- $('#pnote').innerHTML=own?`내가 입력한 가격이에요 (원래 ${won(m[1])}). <button type="button" id="px-reset">되돌리기</button>`:m[2]===2?`${esc(m[3])} 우리 동네 가게 가격으로 고치면 저장돼요.`:m[2]?'공식 홈페이지·기사로 확인한 가격이에요. 배달앱 가격은 매장마다 조금 다를 수 있어요.':'추정 가격이에요. 배달앱에서 본 가격으로 고치면 이 브라우저에 저장돼요.';
+ const [dv,dn]=dup(),head=dv?`매장가 ${won(m[1])} + 배달앱 추가 ${won(dv)} (${esc(dn)}). `:`매장가 ${won(m[1])}${dn?' ('+esc(dn)+')':''}. `;
+ $('#pnote').innerHTML=own?`배달앱에서 본 가격으로 직접 넣었어요 (추정 ${won(m[1]+dv)}). <button type="button" id="px-reset">되돌리기</button>`:head+(m[2]===2?`${esc(m[3])} 우리 동네 가게 가격으로 고치면 저장돼요.`:m[2]?'공식 홈페이지·기사로 확인한 가격이에요. 배달앱 가격은 매장마다 조금 다를 수 있어요.':'추정 가격이에요. 배달앱에서 본 가격으로 고치면 이 브라우저에 저장돼요.')+' 배달앱에서 본 가격을 넣으면 그 값으로 계산해요.';
 }
 
 function setup(){
@@ -446,7 +451,7 @@ setup();render();
 $('#brand').addEventListener('change',e=>{cfg.brand=+e.target.value;cfg.menu=0;fillMenu();render()});
 $('#menu').addEventListener('change',e=>{cfg.menu=+e.target.value;fillPrice();render()});
 $('#cat').addEventListener('change',e=>{cfg.brand=BRANDS.findIndex(b=>b.c===e.target.value);cfg.menu=0;fillMenu();render()});
-$('#price').addEventListener('change',e=>{const v=Math.round(+e.target.value);if(v>0&&v!==BRANDS[cfg.brand].m[cfg.menu][1])cfg.px[PK()]=v;else delete cfg.px[PK()];fillMenu();render()});
+$('#price').addEventListener('change',e=>{const v=Math.round(+e.target.value);if(v>0&&v!==BRANDS[cfg.brand].m[cfg.menu][1]+dup()[0])cfg.px[PK()]=v;else delete cfg.px[PK()];fillMenu();render()});
 $('#pnote').addEventListener('click',e=>{if(e.target.id==='px-reset'){delete cfg.px[PK()];fillMenu();render()}});
 $('#qty').addEventListener('change',e=>{cfg.qty=+e.target.value;render()});
 $('#cards').addEventListener('change',()=>{cfg.cards=[...document.querySelectorAll('#cards input:checked')].map(i=>i.value);render()});
