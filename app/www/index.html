@@ -470,6 +470,16 @@ $('#ex').addEventListener('change',e=>{cfg.ex=e.target.checked;render()});
 $('#refresh').addEventListener('click',refresh);
 $('#kkey').value=load('ppr.kakao','');
 $('#near-go').addEventListener('click',findNear);
+const PKG={bm:'com.sampleapp',ce:'com.coupang.mobile.eats',yg:'com.fineapp.yogiyo',dd:'com.shinhan.o2o'};
+$('#rank').addEventListener('click',async e=>{
+ const a=e.target.closest('a.go');if(!a)return;
+ const L=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.AppLauncher;if(!L)return;
+ const app=APPS.find(x=>x.url===a.getAttribute('href')),pkg=app&&PKG[app.id];if(!pkg)return;
+ e.preventDefault();
+ try{const r=await L.openUrl({url:pkg});if(r&&r.completed)return}catch(err){}
+ try{const r=await L.openUrl({url:'market://details?id='+pkg});if(r&&r.completed)return}catch(err){}
+ window.open(a.href,'_blank');
+});
 $('#near').addEventListener('click',e=>{const b=e.target.dataset.brand;if(b===undefined)return;cfg.brand=+b;cfg.menu=0;fillMenu();render();window.scrollTo({top:0,behavior:'smooth'})});
 connect();
 }

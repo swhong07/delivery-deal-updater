@@ -11,6 +11,17 @@ def rep(a, b, cnt=1):
     s = s.replace(a, b)
 
 s = re.sub(r'<meta name="claude:search"[^>]*>\n', '', s)
+# 주문하기: 휴대폰에 설치된 배달앱을 바로 열기 (없으면 플레이스토어)
+OPEN_APP = r"""const PKG={bm:'com.sampleapp',ce:'com.coupang.mobile.eats',yg:'com.fineapp.yogiyo',dd:'com.shinhan.o2o'};
+$('#rank').addEventListener('click',async e=>{
+ const a=e.target.closest('a.go');if(!a)return;
+ const L=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.AppLauncher;if(!L)return;
+ const app=APPS.find(x=>x.url===a.getAttribute('href')),pkg=app&&PKG[app.id];if(!pkg)return;
+ e.preventDefault();
+ try{const r=await L.openUrl({url:pkg});if(r&&r.completed)return}catch(err){}
+ try{const r=await L.openUrl({url:'market://details?id='+pkg});if(r&&r.completed)return}catch(err){}
+ window.open(a.href,'_blank');
+});"""
 rep('<div class="near" id="near-box" hidden>\n<h2>내 주변 가게</h2>\n<div id="near"></div>\n</div>',
     '<div class="near" id="near-box">\n<h2>내 주변 가게</h2>\n'
     '<div class="addr"><input id="kkey" type="password" placeholder="카카오 REST API 키 (한 번만 입력)" autocomplete="off" style="flex:1;min-width:160px"><button class="ghost sm" id="near-go" type="button">지금 주소 주변 찾기</button></div>\n'
@@ -84,7 +95,7 @@ async function findNear(){
 
 """ + s[b:]
 rep("$('#refresh').addEventListener('click',refresh);",
-    "$('#refresh').addEventListener('click',refresh);\n$('#kkey').value=load('ppr.kakao','');\n$('#near-go').addEventListener('click',findNear);")
+    "$('#refresh').addEventListener('click',refresh);\n$('#kkey').value=load('ppr.kakao','');\n$('#near-go').addEventListener('click',findNear);\n" + OPEN_APP)
 assert 'window.claude' not in s
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'www', 'index.html')
 open(out, 'w', encoding='utf-8').write(s)

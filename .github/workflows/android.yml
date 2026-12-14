@@ -49,6 +49,16 @@ jobs:
           # 빌드마다 버전 번호를 올려서 휴대폰에 덮어 설치되게 해요
           sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
           grep -E "versionCode|versionName" android/app/build.gradle
+          # 배달앱 4곳을 열 수 있게 허용 (안드로이드 11 이상은 열 앱을 미리 적어야 해요)
+          python3 - <<'PY'
+          p='android/app/src/main/AndroidManifest.xml'
+          s=open(p,encoding='utf-8').read()
+          q='<queries>'+''.join(f'<package android:name="{x}"/>' for x in ['com.sampleapp','com.coupang.mobile.eats','com.fineapp.yogiyo','com.shinhan.o2o'])+'</queries>\n    '
+          if '<queries>' not in s:
+              s=s.replace('<application',q+'<application',1)
+          open(p,'w',encoding='utf-8').write(s)
+          PY
+          grep -o "<queries>.*</queries>" android/app/src/main/AndroidManifest.xml
 
       - name: APK 빌드
         working-directory: app/android
