@@ -128,7 +128,7 @@ button.sm{min-height:40px;padding:4px 12px;justify-self:start;font-size:14px}
 <h2>내 주변 가게</h2>
 <div id="near"></div>
 </div>
-<p class="note">배달비는 직접 넣지 않으면 앱별 보통 배달비(추정)로 계산해요. 할인은 출처가 있는 것만 보여줘요. 주문 전에 앱에서 최종 금액을 확인하세요.</p>
+<p class="note">배달비는 배달앱에서 본 값을 넣어야 계산돼요(멤버십 무료배달은 자동). 할인은 기사·공식 공지 원문에 금액이 적힌 것만 넣어요. 주문 전에 앱에서 최종 금액을 확인하세요.</p>
 </div>
 <div>
 <div class="feed">
@@ -186,7 +186,7 @@ button.sm{min-height:40px;padding:4px 12px;justify-self:start;font-size:14px}
 </ul>
 <h3>계산 규칙</h3>
 <p class="note" style="font-size:15px">포장을 고르면 배달비가 빠지고, 요기패스 Plus 회원은 포장 5% 할인(<a href="https://www.asiatime.co.kr/article/20261201500059" target="_blank" rel="noopener">아시아타임즈</a>)이 붙어요. 가게마다 다른 포장 할인은 직접 입력해 주세요. 쿠팡 와우 포장 할인은 공식 출처를 찾지 못해 넣지 않았고, 앱 쿠폰과 카드 할인은 포장에도 똑같이 적용된다고 가정해요.</p>
-<p class="note" style="font-size:15px"><b>메뉴 가격은 배달앱 가격(매장가 + 이중가격 추가금)으로 계산해요.</b> 한국소비자연맹 조사에서 프랜차이즈는 모두 배달앱이 더 비쌌어요(메뉴당 400~3,500원). <b>기본 계산에는 누구나 바로 받는 확인된 할인만 들어가요.</b> 따로 받아야 하는 쿠폰과 제보 할인은 "쿠폰 받으면 −얼마 더"로만 보여주고, 아래 할인 표에서 "받았어요"를 체크해야 계산에 넣어요. 배달비를 입력하지 않은 앱은 보통 배달비(추정)로 계산해요. 최종가 = 메뉴가 × 수량 + 배달비(멤버십이면 0원) − 브랜드 할인 − 앱 쿠폰(보유 쿠폰과 앱 쿠폰 중 큰 것 하나) − 카드 할인(내 카드 중 가장 큰 것 하나). 카드 할인의 최소주문과 정률 계산은 쿠폰을 뺀 결제금액 기준이에요. 실제 중복 규칙은 앱마다 다를 수 있어요.</p>
+<p class="note" style="font-size:15px"><b>메뉴 가격은 배달앱 가격(매장가 + 이중가격 추가금)으로 계산해요.</b> 한국소비자연맹 조사에서 프랜차이즈는 모두 배달앱이 더 비쌌어요(메뉴당 400~3,500원). <b>기본 계산에는 누구나 바로 받는 확인된 할인만 들어가요.</b> 따로 받아야 하는 쿠폰과 제보 할인은 "쿠폰 받으면 −얼마 더"로만 보여주고, 아래 할인 표에서 "받았어요"를 체크해야 계산에 넣어요. 배달비를 입력하지 않은 앱은 "+ 배달비"로 따로 표시해요. 최종가 = 메뉴가 × 수량 + 배달비(멤버십이면 0원) − 브랜드 할인 − 앱 쿠폰(보유 쿠폰과 앱 쿠폰 중 큰 것 하나) − 카드 할인(내 카드 중 가장 큰 것 하나). 카드 할인의 최소주문과 정률 계산은 쿠폰을 뺀 결제금액 기준이에요. 실제 중복 규칙은 앱마다 다를 수 있어요.</p>
 </div></section>
 </main>
 
@@ -214,6 +214,7 @@ const BRANDS=[
  {n:'네네치킨',c:'치킨',u:'마리',m:[['후라이드',20000,1,'',"https://www.nenechicken.com"],['치즈스노윙',23000,1,'',"https://www.nenechicken.com"],['오리엔탈파닭',23000,1,'',"https://www.nenechicken.com"]]},
  {n:'멕시카나',c:'치킨',u:'마리',m:[['후라이드',0,0,''],['양념치킨',0,0,''],['땡초치킨',0,0,'']]},
  {n:'자담치킨',c:'치킨',u:'마리',m:[['후라이드',23000,1,'',"https://23expo.com/chicken-price-compare/"],['맵슐랭치킨',0,0,''],['양념치킨',25000,1,'',"https://23expo.com/chicken-price-compare/"]]},
+ {n:'또봉이통닭',c:'치킨',u:'마리',m:[['후라이드',0,0,''],['양념',0,0,'']]},
  {n:'호식이두마리치킨',c:'치킨',u:'세트',m:[['두마리 후라이드',25000,1,'',"https://23expo.com/chicken-price-compare/"],['한마리+한마리 (양념 등)',0,0,'']]},
  {n:'파파존스',c:'피자',u:'판',m:[['수퍼 파파스 L',30500,1,'',"https://www.pji.co.kr/"],['존스 페이버릿 L',31500,1,'',"https://www.pji.co.kr/"],['페퍼로니 L',27500,1,'',"https://www.pji.co.kr/menu/pizza"]]},
  {n:'미스터피자',c:'피자',u:'판',m:[['포테이토골드 M',31500,1,'',"https://pocketo.co.kr/2026%EB%85%84-%EB%AF%B8%EC%8A%A4%ED%84%B0%ED%94%BC%EC%9E%90-%ED%94%84%EB%9E%9C%EC%B0%A8%EC%9D%B4%EC%A6%88-%EB%A9%94%EB%89%B4-%EA%B0%80%EA%B2%A9-%EC%A0%95%EB%A6%AC/"],['페퍼로니플러스 M',19900,1,'',"https://pocketo.co.kr/2026%EB%85%84-%EB%AF%B8%EC%8A%A4%ED%84%B0%ED%94%BC%EC%9E%90-%ED%94%84%EB%9E%9C%EC%B0%A8%EC%9D%B4%EC%A6%88-%EB%A9%94%EB%89%B4-%EA%B0%80%EA%B2%A9-%EC%A0%95%EB%A6%AC/"]]},
@@ -231,7 +232,7 @@ const BRANDS=[
  {n:'청년다방',c:'떡볶이·분식',u:'개',m:[['불향차돌떡볶이',20000,1,'',"https://pocketo.co.kr/2026%EB%85%84-%EC%B2%AD%EB%85%84%EB%8B%A4%EB%B0%A9-%ED%94%84%EB%9E%9C%EC%B0%A8%EC%9D%B4%EC%A6%88-%EB%A9%94%EB%89%B4-%EA%B0%80%EA%B2%A9-%EC%A0%95%EB%A6%AC/"],['크림차돌떡볶이',20000,1,'',"https://pocketo.co.kr/2026%EB%85%84-%EC%B2%AD%EB%85%84%EB%8B%A4%EB%B0%A9-%ED%94%84%EB%9E%9C%EC%B0%A8%EC%9D%B4%EC%A6%88-%EB%A9%94%EB%89%B4-%EA%B0%80%EA%B2%A9-%EC%A0%95%EB%A6%AC/"]]}];
 const CARDS=['신한 SOL페이','신한카드','삼성카드','현대카드','KB국민카드','하나카드','우리카드','롯데카드','NH농협카드','BC카드'];
 // t: real 기사·공식 확인 / tip 커뮤니티 제보 / mine 내가 추가
-const SAMPLE=[{"id": "dd-lotteon", "t": "real", "app": "dd", "kind": "app", "type": "amt", "v": 3000, "min": 15000, "until": "2026-12-31", "need": "롯데온에 접속해서 땡겨요 쿠폰 받기", "note": "롯데온을 방문한 땡겨요 이용자에게 주는 3,000원 배달 쿠폰(1만5천원 이상). 선착순 여부는 기사에 없음", "src": "https://www.dailian.co.kr/news/view/1719275/%EB%A1%AF%EB%8D%B0%EC%98%A8-%EC%97%B0%EB%A7%90-%EB%95%A1%EA%B2%A8%EC%9A%94-%EA%B3%B5%EB%8F%99-%ED%95%A0%EC%9D%B8-%EC%9D%B4%EB%B2%A4%ED%8A%B8-2026", "seen": "2026-12-15"}, {"id": "yg-jadam3500", "t": "real", "app": "yg", "kind": "brand", "brand": "자담치킨", "type": "amt", "v": 3500, "min": 0, "until": "2026-12-27", "note": "요기요 자담치킨 전 메뉴 3,500원 할인(12/7~27). 최소주문·적용 방식은 기사에 없음. 맵슐랭·치폴레치킨은 포인트 적립(Plus 30%, 일반 15%)도 따로 있어요", "src": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5091879", "seen": "2026-12-15"}, {"id": "bm-cheogajip-half", "t": "real", "app": "bm", "kind": "brand", "brand": "처갓집양념치킨", "menu": "반반치킨", "type": "pct", "v": 50, "min": 0, "until": "2026-12-31", "need": "배민 '배짱할인' 반값 딜 (선착순)", "note": "배민 배짱할인 12/14~31 반값 딜. 선착순이라 매진될 수 있어요. 최소주문은 기사에 없음", "src": "https://www.fnnews.com/news/202611301444297714", "seen": "2026-12-15"}, {"id": "bm-norang-half", "t": "real", "app": "bm", "kind": "brand", "brand": "노랑통닭", "menu": "엄청 큰 후라이드", "type": "pct", "v": 50, "min": 0, "until": "2026-12-31", "need": "배민 '배짱할인' 반값 딜 (선착순)", "note": "배민 배짱할인 12/14~31 반값 딜(엄청 큰 후라이드치킨). 선착순이라 매진될 수 있어요. 최소주문은 기사에 없음", "src": "https://www.businesspost.co.kr/BP?command=article_view&num=453256", "seen": "2026-12-15"}];
+const SAMPLE=[{"id": "dd-lotteon", "t": "real", "app": "dd", "kind": "app", "type": "amt", "v": 3000, "min": 15000, "until": "2026-12-31", "need": "롯데온에 접속해서 땡겨요 쿠폰 받기", "note": "롯데온을 방문한 땡겨요 이용자에게 주는 3,000원 배달 쿠폰(1만5천원 이상). 선착순 여부는 기사에 없음", "src": "https://www.dailian.co.kr/news/view/1719275/%EB%A1%AF%EB%8D%B0%EC%98%A8-%EC%97%B0%EB%A7%90-%EB%95%A1%EA%B2%A8%EC%9A%94-%EA%B3%B5%EB%8F%99-%ED%95%A0%EC%9D%B8-%EC%9D%B4%EB%B2%A4%ED%8A%B8-2026", "seen": "2026-12-15"}, {"id": "yg-jadam3500", "t": "real", "app": "yg", "kind": "brand", "brand": "자담치킨", "type": "amt", "v": 3500, "min": 0, "until": "2026-12-27", "note": "요기요 자담치킨 전 메뉴 3,500원 할인(12/7~27). 최소주문·적용 방식은 기사에 없음. 맵슐랭·치폴레치킨은 포인트 적립(Plus 30%, 일반 15%)도 따로 있어요", "src": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5091879", "seen": "2026-12-15"}, {"id": "bm-cheogajip-half", "t": "real", "app": "bm", "kind": "brand", "brand": "처갓집양념치킨", "menu": "반반치킨", "type": "pct", "v": 50, "min": 0, "until": "2026-12-31", "need": "배민 '배짱할인' 반값 딜 (선착순)", "note": "배민 배짱할인 12/14~31 반값 딜. 선착순이라 매진될 수 있어요. 최소주문은 기사에 없음", "src": "https://www.fnnews.com/news/202611301444297714", "seen": "2026-12-15"}, {"id": "bm-norang-half", "t": "real", "app": "bm", "kind": "brand", "brand": "노랑통닭", "menu": "엄청 큰 후라이드", "type": "pct", "v": 50, "min": 0, "until": "2026-12-31", "need": "배민 '배짱할인' 반값 딜 (선착순)", "note": "배민 배짱할인 12/14~31 반값 딜(엄청 큰 후라이드치킨). 선착순이라 매진될 수 있어요. 최소주문은 기사에 없음", "src": "https://www.businesspost.co.kr/BP?command=article_view&num=453256", "seen": "2026-12-15"}, {"id": "dd-ttobong5000", "t": "real", "app": "dd", "kind": "brand", "brand": "또봉이통닭", "type": "amt", "v": 5000, "min": 20000, "from": "2026-12-14", "until": "2026-12-31", "note": "땡겨요 또봉이통닭 2만원 이상 5,000원 할인(12/14~31). 적용 방식은 기사에 없음", "src": "https://news.nate.com/view/20261203n38134", "seen": "2026-12-15"}, {"id": "yg-ttobong3000", "t": "real", "app": "yg", "kind": "brand", "brand": "또봉이통닭", "type": "amt", "v": 3000, "min": 19000, "until": "2026-12-31", "note": "요기요 또봉이통닭 전 메뉴 3,000원 할인(12월 한 달, 1만9천원 이상)", "src": "https://news.nate.com/view/20261203n38134", "seen": "2026-12-15"}, {"id": "ce-ttobong3000", "t": "real", "app": "ce", "kind": "brand", "brand": "또봉이통닭", "type": "amt", "v": 3000, "min": 20000, "from": "2026-12-14", "until": "2026-12-27", "note": "쿠팡이츠 또봉이통닭 2만원 이상 3,000원 할인(12/14~27)", "src": "https://news.nate.com/view/20261203n38134", "seen": "2026-12-15"}, {"id": "bm-ttobong3000", "t": "real", "app": "bm", "kind": "brand", "brand": "또봉이통닭", "type": "amt", "v": 3000, "min": 19000, "from": "2026-12-28", "until": "2026-12-31", "need": "배민에서 또봉이통닭 할인 쿠폰 받기", "note": "배민 또봉이통닭 1만9천원 이상 3,000원 할인 쿠폰(12/28~31)", "src": "https://news.nate.com/view/20261203n38134", "seen": "2026-12-15"}];
 const OLDNOTES=['신한카드 결제 할인','삼성카드 결제 할인','현대카드 결제 할인','국민카드 10% 할인','하나카드 결제 할인','주말 할인 쿠폰','bhc 브랜드 할인','교촌 브랜드 할인','굽네 브랜드 할인','도미노 20% 할인','BBQ 브랜드 할인','첫 주문 아닌 재주문 쿠폰'];
 const TAG={real:'확인됨',tip:'제보',mine:'내가 추가'};
 const KIND={card:'카드 할인',app:'앱 쿠폰',brand:'브랜드 할인'};
@@ -262,7 +263,8 @@ if(Array.isArray(cfg.mems))cfg.mems=cfg.mems.map(m=>m==='요기패스X'?'요기�
 if(!Array.isArray(cfg.addrs)||!cfg.addrs.length){cfg.addrs=[{id:'a1',name:'집',addr:'',fees:cfg.fees||{},coupons:cfg.coupons||{}}];cfg.cur='a1'}
 delete cfg.fees;delete cfg.coupons;
 const A=()=>cfg.addrs.find(x=>x.id===cfg.cur)||cfg.addrs[0];
-const on=p=>!ended(p)&&p.t!=='ex';
+const notyet=p=>!!p.from&&String(p.from)>TODAY;
+const on=p=>!ended(p)&&!notyet(p)&&p.t!=='ex';
 if(!(cfg.brand>=0&&cfg.brand<BRANDS.length))cfg.brand=0;
 if(!BRANDS[cfg.brand].m[cfg.menu])cfg.menu=0;
 
