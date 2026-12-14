@@ -18,14 +18,17 @@ rep('<div class="near" id="near-box" hidden>\n<h2>내 주변 가게</h2>\n<div i
     '<div id="near"></div>\n</div>')
 rep("// shared: 실시간 DB(없으면 기본 데이터)", "// shared: GitHub의 할인 데이터(없으면 기본 데이터)")
 rep("L.textContent=live==='on'?'실시간 연결됨'+(liveAt?' · 마지막 변경 '+liveAt:'')+(checked?' · 확인 '+checked:''):live==='off'?'실시간 연결 안 됨 · 기본 데이터로 계산 중':'연결 중…'",
-    "L.textContent=live==='on'?'최신 데이터'+(liveAt?' · 갱신 '+liveAt:'')+(checked?' · 확인 '+checked:''):live==='off'?'데이터를 못 받았어요 · 저장된 데이터로 계산 중':'불러오는 중…'")
+    "L.textContent=live==='on'?'최신 데이터'+(liveAt?' · 갱신 '+liveAt:'')+(checked?' · 확인 '+checked:''):live==='off'?'데이터를 못 받았어요'+(checked?' · '+checked:'')+' · 저장된 데이터로 계산 중':'불러오는 중…'")
 rep("live==='off'?'로그인한 상태에서 열면 새 할인 소식이 여기에 바로 표시돼요.'", "live==='off'?'인터넷 연결을 확인하고 새로고침을 눌러 주세요.'")
 rep("let near=[];", "let near=load('ppr.near',[]);")
 rep("if(!near.length){box.hidden=true;return}\n box.hidden=false;", "if(!near.length){$('#near').innerHTML='';return}")
 a = s.index('let DB=null,checked=')
 b = s.index('function fillAddr(){')
 s = s[:a] + r"""const DATA=['https://raw.githubusercontent.com/swhong07/delivery-deal-updater/refs/heads/main/data/deals.json','https://raw.githubusercontent.com/swhong07/delivery-deal-updater/refs/heads/claude/deal-data/data/deals.json'];
-let checked='';
+const DATA2='https://cdn.jsdelivr.net/gh/swhong07/delivery-deal-updater@main/data/deals.json';
+let checked='',lastErr='';
+const tmo=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('응답 없음')),ms))]);
+async function getJson(u){const r=await tmo(fetch(u+(u.includes('?')?'&':'?')+'t='+Date.now()),8000);if(!r.ok)throw new Error('HTTP '+r.status);return tmo(r.json(),5000)}
 const hm=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 function apply(d){
  if(Array.isArray(d.promos)&&d.promos.length)shared=d.promos.map(p=>({...p}));
@@ -33,24 +36,25 @@ function apply(d){
  liveAt=String(d.updatedAt||'');
 }
 async function pull(){
- const got=[];
- for(const u of DATA){try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(r.ok)got.push(await r.json())}catch(e){}}
- if(!got.length)throw new Error('none');
+ const got=[],errs=[];
+ await Promise.all(DATA.map(async u=>{try{got.push(await getJson(u))}catch(e){errs.push(e.message)}}));
+ if(!got.length){try{got.push(await getJson(DATA2))}catch(e){errs.push(e.message)}}
+ if(!got.length)throw new Error(errs[0]||'받지 못함');
  got.sort((x,y)=>String(y.updatedAt||'').localeCompare(String(x.updatedAt||'')));
  return got[0];
 }
 async function refresh(){
  const b=$('#refresh');b.disabled=true;b.textContent='불러오는 중…';
  try{const d=await pull();save('ppr.data',d);apply(d);live='on';checked=hm();sync();render()}
- catch(e){if(live!=='on')live='off';checked='실패'}
- b.disabled=false;b.textContent='새로고침';renderFeed();
+ catch(e){if(live!=='on')live='off';checked='실패('+e.message+')'}
+ finally{b.disabled=false;b.textContent='새로고침';renderFeed()}
 }
 function connect(){const c=load('ppr.data',null);if(c){apply(c);sync();render()}refresh()}
 
 const KB={'BHC':['bhc치킨',['bhc']],'BBQ':['BBQ치킨',['bbq']],'교촌치킨':['교촌치킨',['교촌']],'굽네치킨':['굽네치킨',['굽네']],'처갓집양념치킨':['처갓집양념치킨',['처갓집']],'도미노피자':['도미노피자',['도미노']],'피자헛':['피자헛',['피자헛']],'버거킹':['버거킹',['버거킹']],'푸라닭':['푸라닭치킨',['푸라닭']],'노랑통닭':['노랑통닭',['노랑통닭']],'네네치킨':['네네치킨',['네네']],'멕시카나':['멕시카나치킨',['멕시카나']],'자담치킨':['자담치킨',['자담']],'호식이두마리치킨':['호식이두마리치킨',['호식이']],'파파존스':['파파존스',['파파존스']],'미스터피자':['미스터피자',['미스터피자']],'피자알볼로':['피자알볼로',['알볼로']],'맥도날드':['맥도날드',['맥도날드']],'롯데리아':['롯데리아',['롯데리아']],'맘스터치':['맘스터치',['맘스터치']],'KFC':['KFC',['kfc']],'원할머니보쌈족발':['원할머니보쌈족발',['원할머니']],'가장맛있는족발':['가장맛있는족발',['가장맛있는족발']],'족발야시장':['족발야시장',['족발야시장']],'동대문엽기떡볶이':['동대문엽기떡볶이',['엽기떡볶이']],'신전떡볶이':['신전떡볶이',['신전']],'배떡':['배떡',['배떡']],'청년다방':['청년다방',['청년다방']]};
 const SKIPN=/스카이돔|\d루|외야|\d층|주차장/;
 async function kget(key,path,q){
- const r=await fetch('https://dapi.kakao.com'+path+'?'+new URLSearchParams(q),{headers:{Authorization:'KakaoAK '+key}});
+ const r=await tmo(fetch('https://dapi.kakao.com'+path+'?'+new URLSearchParams(q),{headers:{Authorization:'KakaoAK '+key}}),10000);
  if(!r.ok)throw new Error(r.status===401?'키가 맞지 않아요':r.status===403?'카카오맵 사용 설정이 꺼져 있어요':'카카오 오류 '+r.status);
  return r.json();
 }
