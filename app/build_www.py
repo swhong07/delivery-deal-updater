@@ -18,7 +18,7 @@ rep('<div class="near" id="near-box" hidden>\n<h2>내 주변 가게</h2>\n<div i
     '<div id="near"></div>\n</div>')
 rep("// shared: 실시간 DB(없으면 기본 데이터)", "// shared: GitHub의 할인 데이터(없으면 기본 데이터)")
 rep("L.textContent=live==='on'?'실시간 연결됨'+(liveAt?' · 마지막 변경 '+liveAt:'')+(checked?' · 확인 '+checked:''):live==='off'?'실시간 연결 안 됨 · 기본 데이터로 계산 중':'연결 중…'",
-    "L.textContent=live==='on'?'할인 조사 '+(liveAt?liveAt.slice(5,10).replace('-','/')+' '+liveAt.slice(11,16):'')+(checked?' · '+checked+'에 받아옴':'')+' · 조사는 매일 아침 7시':live==='off'?'데이터를 못 받았어요'+(checked?' · '+checked:'')+' · 저장된 데이터로 계산 중':'불러오는 중…'")
+    "L.textContent=live==='on'?'할인 조사 '+(liveAt?liveAt.slice(5,10).replace('-','/')+' '+liveAt.slice(11,16):'')+(checked?' · '+checked+'에 받아옴':'')+' · 조사는 매일 오후 5시':live==='off'?'데이터를 못 받았어요'+(checked?' · '+checked:'')+' · 저장된 데이터로 계산 중':'불러오는 중…'")
 rep("live==='off'?'로그인한 상태에서 열면 새 할인 소식이 여기에 바로 표시돼요.'", "live==='off'?'인터넷 연결을 확인하고 새로고침을 눌러 주세요.'")
 rep("let near=[];", "let near=load('ppr.near',[]);")
 rep("if(!near.length){box.hidden=true;return}\n box.hidden=false;", "if(!near.length){$('#near').innerHTML='';return}")
