@@ -13,6 +13,13 @@ def rep(a, b, cnt=1):
 s = re.sub(r'<meta name="claude:search"[^>]*>\n', '', s)
 # 주문하기: 휴대폰에 설치된 배달앱을 바로 열기 (없으면 플레이스토어)
 OPEN_APP = r"""const PKG={bm:'com.sampleapp',ce:'com.coupang.mobile.eats',yg:'com.fineapp.yogiyo',dd:'com.shinhan.o2o'};
+// 출처 같은 바깥 링크는 휴대폰 브라우저로 열기 (앱 안에서는 새 창이 안 열려요)
+document.addEventListener('click',async e=>{
+ const a=e.target.closest('a[target="_blank"]');if(!a||a.classList.contains('go'))return;
+ const L=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.AppLauncher;if(!L)return;
+ e.preventDefault();
+ try{await L.openUrl({url:a.href})}catch(err){location.href=a.href}
+});
 $('#rank').addEventListener('click',async e=>{
  const a=e.target.closest('a.go');if(!a)return;
  const L=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.AppLauncher;if(!L)return;

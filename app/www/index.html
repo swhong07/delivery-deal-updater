@@ -82,6 +82,7 @@ a{color:var(--red)}
 .nd{color:var(--red);font-weight:700;font-size:14px}
 button.sm{min-height:40px;padding:4px 12px;justify-self:start;font-size:14px}
 .have{display:inline-flex;gap:4px;align-items:center;font-weight:700;margin-right:4px}
+#win .warn{font-size:13px;margin-top:6px;opacity:.9}
 .addr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .addr select{flex:1;min-width:160px}
 .addf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:8px;align-items:end;margin-top:6px}
@@ -193,46 +194,45 @@ button.sm{min-height:40px;padding:4px 12px;justify-self:start;font-size:14px}
 <script>
 {
 const APPS=[
- {id:'bm',name:'배달의민족',url:'https://www.baemin.com',mem:'배민클럽',fee:3500,adj:0},
- {id:'ce',name:'쿠팡이츠',url:'https://www.coupangeats.com',mem:'쿠팡 와우',fee:3000,adj:0},
- {id:'yg',name:'요기요',url:'https://www.yogiyo.co.kr',mem:'요기패스 Plus',pk:5,fee:3500,adj:0},
- {id:'dd',name:'땡겨요',url:'https://www.ddangyo.com',mem:null,fee:2500,adj:0}];
+ {id:'bm',name:'배달의민족',url:'https://www.baemin.com',mem:'배민클럽',fee:0,adj:0},
+ {id:'ce',name:'쿠팡이츠',url:'https://www.coupangeats.com',mem:'쿠팡 와우',fee:0,adj:0},
+ {id:'yg',name:'요기요',url:'https://www.yogiyo.co.kr',mem:'요기패스 Plus',pk:5,fee:0,adj:0},
+ {id:'dd',name:'땡겨요',url:'https://www.ddangyo.com',mem:null,fee:0,adj:0}];
 // m: [메뉴, 가격, 1=공식 홈페이지·기사로 확인 / 2=참고가(4번째 칸=근거) / 없으면 추정]
 const CATS=['치킨','피자','버거','족발·보쌈','떡볶이·분식'];
 const BH='BHC는 매장마다 가격을 정해요(자율가격제). 블로그 기준 ';
 const BRANDS=[
- {n:'BHC',c:'치킨',u:'마리',m:[['뿌링클',21000,2,BH+'21,000~23,000원이에요.'],['뿌링클 콤보',25000,2,BH+'25,000원 안팎이에요.'],['뿌링클 순살',25000,2,BH+'25,000원 안팎이에요.'],['맛초킹',23000,2,BH+'21,000~23,000원이에요.'],['후라이드',22000,2,BH+'22,000원 안팎이에요.']]},
- {n:'BBQ',c:'치킨',u:'마리',m:[['황금올리브치킨',23000,1],['황올 반+양념 반',24000,1],['자메이카 통다리구이',24000,1],['황금올리브치킨 양념',24500,1]]},
- {n:'교촌치킨',c:'치킨',u:'마리',m:[['허니콤보',23000,1],['레드콤보',23000,1],['반반콤보 (간장+레드)',23000,1]]},
- {n:'굽네치킨',c:'치킨',u:'마리',m:[['고추 바사삭',19900,1],['오리지널',17900,1],['볼케이노',19900,1]]},
- {n:'처갓집양념치킨',c:'치킨',u:'마리',m:[['슈프림양념치킨',24000,2,'여러 지점 메뉴판 기준이에요(지점별 23,000~26,000원).'],['허니올리고당 양념치킨',23000,2,'여러 지점 메뉴판 기준이에요(지점별 22,000~24,000원).'],['후라이드',21000,2,'여러 지점 메뉴판 기준이에요(지점별 20,000~23,000원).']]},
- {n:'도미노피자',c:'피자',u:'판',m:[['포테이토 L',29400,1],['슈퍼디럭스 L',30400,1],['페퍼로니 L',27400,1]]},
- {n:'피자헛',c:'피자',u:'판',m:[['수퍼슈프림 L',23900,2,'공식 홈페이지 포장 가격이에요. 배달 주문은 더 비쌀 수 있어요.'],['클래식 페페로니 L',15900,2,'공식 홈페이지 포장 가격이에요. 배달 주문은 더 비쌀 수 있어요.'],['치즈 러버 L',13900,2,'공식 홈페이지 포장 가격이에요. 배달 주문은 더 비쌀 수 있어요.']]},
- {n:'버거킹',c:'버거',u:'세트',m:[['와퍼 세트',9600,1],['콰트로치즈와퍼 세트',11400,2,'블로그 가격 정리 기준이에요(공식 가격표 없음). 자료별 10,400~11,400원이에요.'],['통새우와퍼 세트',11400,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).']]},
- {n:'푸라닭',c:'치킨',u:'마리',m:[['씬 후라이드',19900,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).'],['고추마요 치킨',21900,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).'],['블랙알리오',21900,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).']]},
- {n:'노랑통닭',c:'치킨',u:'마리',m:[['엄청 큰 후라이드',21000,1],['엄청 큰 양념',23000,1]]},
- {n:'네네치킨',c:'치킨',u:'마리',m:[['후라이드',20000,1],['치즈스노윙',23000,1],['오리엔탈파닭',23000,1]]},
- {n:'멕시카나',c:'치킨',u:'마리',m:[['후라이드',19000,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).'],['양념치킨',21000,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).'],['땡초치킨',22000,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).']]},
- {n:'자담치킨',c:'치킨',u:'마리',m:[['후라이드',23000,2,'2025년 인상 기사 기준이에요.'],['맵슐랭치킨',25000,2,'2025년 인상 기사 기준이에요.'],['양념치킨',25000,2,'2025년 인상 기사 기준이에요.']]},
- {n:'호식이두마리치킨',c:'치킨',u:'세트',m:[['두마리 후라이드',25000,2,'배달앱 가격 인상 기사(2025년) 기준이에요.'],['한마리+한마리 (양념 등)',28000,2,'여러 지점 메뉴판 기준이에요(지점별 28,000~29,000원).']]},
- {n:'파파존스',c:'피자',u:'판',m:[['수퍼 파파스 L',30500,1],['존스 페이버릿 L',31500,1],['페퍼로니 L',27500,1]]},
- {n:'미스터피자',c:'피자',u:'판',m:[['포테이토골드 M',31500,2,'여러 지점 메뉴판 기준이에요(여러 곳에서 같은 가격).'],['페퍼로니플러스 M',19900,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).']]},
- {n:'피자알볼로',c:'피자',u:'판',m:[['어깨피자 L',32000,2,'여러 지점 메뉴판 기준이에요(자료별 28,000~32,000원).'],['꿈을피자 L',31000,2,'여러 지점 메뉴판 기준이에요.']]},
- {n:'맥도날드',c:'버거',u:'세트',m:[['빅맥 세트',7600,1],['불고기버거 세트',5500,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).'],['맥스파이시 상하이 세트',7700,2,'블로그 가격 정리 기준이에요(공식 가격표 없음). (2026년 10월 확인)']]},
- {n:'롯데리아',c:'버거',u:'개',m:[['리아 불고기 (단품)',5100,1],['리아 새우 (단품)',5100,1],['한우불고기버거 (단품)',9200,1]]},
- {n:'맘스터치',c:'버거',u:'세트',m:[['싸이버거 세트',7700,2,'2026년 인상 기사 기준이에요.'],['싸이버거 (단품)',5200,1],['후라이드빅싸이순살',12900,1]]},
- {n:'KFC',c:'버거',u:'세트',m:[['징거버거 세트',8100,2,'블로그 가격 정리 기준이에요(공식 가격표 없음). 자료별 7,900~8,800원이에요.'],['징거타워 세트',10400,1]]},
- {n:'원할머니보쌈족발',c:'족발·보쌈',u:'개',m:[['부드러운족발',46000,2,'여러 지점 메뉴판 기준이에요(지점별 43,000~46,000원).'],['반반족발',52000,2,'여러 지점 메뉴판 기준이에요.'],['매운火족발',52000,2,'여러 지점 메뉴판 기준이에요.'],['모둠보쌈 (소)',38000,2,'여러 지점 메뉴판 기준이에요(38,000원부터).'],['보족세트 (중)',52000,2,'여러 지점 메뉴판 기준이에요(52,000원부터).']]},
- {n:'가장맛있는족발',c:'족발·보쌈',u:'개',m:[['앞발 족발',45000,2,'여러 지점 메뉴판 기준이에요(지점별 42,000~45,000원).'],['뒷발 족발',41000,2,'여러 지점 메뉴판 기준이에요(지점별 38,000~41,000원).'],['반반 족발 (족발+불족)',45000,2,'여러 지점 메뉴판 기준이에요(지점별 42,000~47,000원).']]},
- {n:'족발야시장',c:'족발·보쌈',u:'개',m:[['오리지널 족발 (중)',39000,2,'여러 지점 메뉴판 기준이에요(지점별 37,000~42,000원).'],['직화 불족발 (중)',39000,2,'여러 지점 메뉴판 기준이에요(지점별 37,000~42,000원).']]},
- {n:'동대문엽기떡볶이',c:'떡볶이·분식',u:'개',m:[['엽기떡볶이',14000,1],['로제떡볶이',16000,1],['마라떡볶이',16000,1]]},
- {n:'신전떡볶이',c:'떡볶이·분식',u:'인분',m:[['신전떡볶이',4500,2,'블로그 가격 정리 기준이에요(공식 가격표 없음). 지점마다 달라요.'],['치즈떡볶이',6500,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).'],['로제떡볶이',6500,2,'블로그 가격 정리 기준이에요(공식 가격표 없음).']]},
- {n:'배떡',c:'떡볶이·분식',u:'개',m:[['로제떡볶이 (1~2인)',11000,2,'여러 지점 메뉴판 기준이에요.'],['1인 로제떡볶이',6500,2,'여러 지점 메뉴판 기준이에요.']]},
- {n:'청년다방',c:'떡볶이·분식',u:'개',m:[['불향차돌떡볶이',20000,2,'블로그 가격 정리 기준이에요(공식 가격표 없음). 약 1년 전 자료예요.'],['크림차돌떡볶이',20000,2,'블로그 가격 정리 기준이에요(공식 가격표 없음). 약 1년 전 자료예요.']]}];
+ {n:'BHC',c:'치킨',u:'마리',m:[['뿌링클',21000,1,'',"https://23expo.com/bhc-menu/"],['뿌링클 콤보',25000,1,'',"https://23expo.com/bhc-menu/"],['뿌링클 순살',25000,1,'',"https://23expo.com/bhc-menu/"],['맛초킹',23000,1,'',"https://23expo.com/bhc-menu/"],['후라이드',22000,1,'',"https://23expo.com/bhc-menu/"]]},
+ {n:'BBQ',c:'치킨',u:'마리',m:[['황금올리브치킨',23000,1,'',"https://23expo.com/bbq-menu/"],['황올 반+양념 반',24000,1,'',"https://www.epickor.com/blog/321"],['자메이카 통다리구이',24000,1,'',"https://23expo.com/bbq-menu/"],['황금올리브치킨 양념',24500,1,'',"https://23expo.com/bbq-menu/"]]},
+ {n:'교촌치킨',c:'치킨',u:'마리',m:[['허니콤보',23000,1,'',"https://www.kyochon.com/menu/chicken.asp"],['레드콤보',23000,1,'',"https://www.epickor.com/blog/321"],['반반콤보 (간장+레드)',23000,1,'',"https://www.epickor.com/blog/321"]]},
+ {n:'굽네치킨',c:'치킨',u:'마리',m:[['고추 바사삭',19900,1,'',"https://23expo.com/chicken-price-compare/"],['오리지널',17900,1,'',"https://23expo.com/chicken-price-compare/"],['볼케이노',19900,1,'',"https://23expo.com/goobne-menu/"]]},
+ {n:'처갓집양념치킨',c:'치킨',u:'마리',m:[['슈프림양념치킨',0,0,''],['허니올리고당 양념치킨',0,0,''],['후라이드',21000,1,'',"https://23expo.com/chicken-price-compare/"]]},
+ {n:'도미노피자',c:'피자',u:'판',m:[['포테이토 L',29400,1,'',"https://web.dominos.co.kr/goods/list?dsp_ctgr=C0101"],['슈퍼디럭스 L',30400,1,'',"https://web.dominos.co.kr/goods/list?dsp_ctgr=C0101"],['페퍼로니 L',27400,1,'',"https://web.dominos.co.kr/goods/list?dsp_ctgr=C0101"]]},
+ {n:'피자헛',c:'피자',u:'판',m:[['수퍼슈프림 L',0,0,''],['클래식 페페로니 L',0,0,''],['치즈 러버 L',0,0,'']]},
+ {n:'버거킹',c:'버거',u:'세트',m:[['와퍼 세트',9600,1,'',"https://news.ikbc.co.kr/article/view/kbc202602190021"],['콰트로치즈와퍼 세트',11400,1,'',"https://pocketo.co.kr/2026%EB%85%84-%EB%B2%84%EA%B1%B0%ED%82%B9-%ED%94%84%EB%9E%9C%EC%B0%A8%EC%9D%B4%EC%A6%88-%EB%A9%94%EB%89%B4-%EA%B0%80%EA%B2%A9-%EC%A0%95%EB%A6%AC/"],['통새우와퍼 세트',11400,1,'',"https://pocketo.co.kr/2026%EB%85%84-%EB%B2%84%EA%B1%B0%ED%82%B9-%ED%94%84%EB%9E%9C%EC%B0%A8%EC%9D%B4%EC%A6%88-%EB%A9%94%EB%89%B4-%EA%B0%80%EA%B2%A9-%EC%A0%95%EB%A6%AC/"]]},
+ {n:'푸라닭',c:'치킨',u:'마리',m:[['씬 후라이드',19900,1,'',"https://23expo.com/chicken-price-compare/"],['고추마요 치킨',21900,1,'',"https://23expo.com/puradak-menu/"],['블랙알리오',21900,1,'',"https://23expo.com/chicken-price-compare/"]]},
+ {n:'노랑통닭',c:'치킨',u:'마리',m:[['엄청 큰 후라이드',0,0,''],['엄청 큰 양념',23000,1,'',"https://23expo.com/norang-chicken-menu/"]]},
+ {n:'네네치킨',c:'치킨',u:'마리',m:[['후라이드',20000,1,'',"https://www.nenechicken.com"],['치즈스노윙',23000,1,'',"https://www.nenechicken.com"],['오리엔탈파닭',23000,1,'',"https://www.nenechicken.com"]]},
+ {n:'멕시카나',c:'치킨',u:'마리',m:[['후라이드',0,0,''],['양념치킨',0,0,''],['땡초치킨',0,0,'']]},
+ {n:'자담치킨',c:'치킨',u:'마리',m:[['후라이드',23000,1,'',"https://23expo.com/chicken-price-compare/"],['맵슐랭치킨',0,0,''],['양념치킨',25000,1,'',"https://23expo.com/chicken-price-compare/"]]},
+ {n:'호식이두마리치킨',c:'치킨',u:'세트',m:[['두마리 후라이드',25000,1,'',"https://23expo.com/chicken-price-compare/"],['한마리+한마리 (양념 등)',0,0,'']]},
+ {n:'파파존스',c:'피자',u:'판',m:[['수퍼 파파스 L',30500,1,'',"https://www.pji.co.kr/"],['존스 페이버릿 L',31500,1,'',"https://www.pji.co.kr/"],['페퍼로니 L',27500,1,'',"https://www.pji.co.kr/menu/pizza"]]},
+ {n:'미스터피자',c:'피자',u:'판',m:[['포테이토골드 M',31500,1,'',"https://pocketo.co.kr/2026%EB%85%84-%EB%AF%B8%EC%8A%A4%ED%84%B0%ED%94%BC%EC%9E%90-%ED%94%84%EB%9E%9C%EC%B0%A8%EC%9D%B4%EC%A6%88-%EB%A9%94%EB%89%B4-%EA%B0%80%EA%B2%A9-%EC%A0%95%EB%A6%AC/"],['페퍼로니플러스 M',19900,1,'',"https://pocketo.co.kr/2026%EB%85%84-%EB%AF%B8%EC%8A%A4%ED%84%B0%ED%94%BC%EC%9E%90-%ED%94%84%EB%9E%9C%EC%B0%A8%EC%9D%B4%EC%A6%88-%EB%A9%94%EB%89%B4-%EA%B0%80%EA%B2%A9-%EC%A0%95%EB%A6%AC/"]]},
+ {n:'피자알볼로',c:'피자',u:'판',m:[['어깨피자 L',0,0,''],['꿈을피자 L',0,0,'']]},
+ {n:'맥도날드',c:'버거',u:'세트',m:[['빅맥 세트',7600,1,'',"https://news.ikbc.co.kr/article/view/kbc202602190021"],['불고기버거 세트',5500,1,'',"https://23expo.com/mcdonalds-menu/"],['맥스파이시 상하이 세트',7700,1,'',"https://23expo.com/mcdonalds-menu/"]]},
+ {n:'롯데리아',c:'버거',u:'개',m:[['리아 불고기 (단품)',5100,1,'',"https://www.lotteeatz.com/brand/ria"],['리아 새우 (단품)',5100,1,'',"https://www.lotteeatz.com/brand/ria"],['한우불고기버거 (단품)',9200,1,'',"https://www.lotteeatz.com/brand/ria"]]},
+ {n:'맘스터치',c:'버거',u:'세트',m:[['싸이버거 세트',7700,1,'',"https://zdnet.co.kr/view/?no=20261123165611"],['싸이버거 (단품)',5200,1,'',"https://m.news.nate.com/view/20260227n19766"],['후라이드빅싸이순살',12900,1,'',"https://jab-guyver.co.kr/1734"]]},
+ {n:'KFC',c:'버거',u:'세트',m:[['징거버거 세트',8100,1,'',"https://23expo.com/kfc-menu/"],['징거타워 세트',0,0,'']]},
+ {n:'원할머니보쌈족발',c:'족발·보쌈',u:'개',m:[['부드러운족발',46000,1,'',"https://pocketo.co.kr/2026%EB%85%84-%EC%9B%90%ED%95%A0%EB%A8%B8%EB%8B%88%EB%B3%B4%EC%8C%88-%ED%94%84%EB%9E%9C%EC%B0%A8%EC%9D%B4%EC%A6%88-%EB%A9%94%EB%89%B4-%EA%B0%80%EA%B2%A9-%EC%A0%95%EB%A6%AC/"],['반반족발',52000,1,'',"https://pocketo.co.kr/2026%EB%85%84-%EC%9B%90%ED%95%A0%EB%A8%B8%EB%8B%88%EB%B3%B4%EC%8C%88-%ED%94%84%EB%9E%9C%EC%B0%A8%EC%9D%B4%EC%A6%88-%EB%A9%94%EB%89%B4-%EA%B0%80%EA%B2%A9-%EC%A0%95%EB%A6%AC/"],['매운火족발',52000,1,'',"https://pocketo.co.kr/2026%EB%85%84-%EC%9B%90%ED%95%A0%EB%A8%B8%EB%8B%88%EB%B3%B4%EC%8C%88-%ED%94%84%EB%9E%9C%EC%B0%A8%EC%9D%B4%EC%A6%88-%EB%A9%94%EB%89%B4-%EA%B0%80%EA%B2%A9-%EC%A0%95%EB%A6%AC/"],['모둠보쌈 (소)',38000,1,'',"https://www.baedalmyeongsu.com/detail.user?code=&codeId=06&esntlCustId=SHOP0000000000001738"],['보족세트 (중)',52000,1,'',"https://pocketo.co.kr/2026%EB%85%84-%EC%9B%90%ED%95%A0%EB%A8%B8%EB%8B%88%EB%B3%B4%EC%8C%88-%ED%94%84%EB%9E%9C%EC%B0%A8%EC%9D%B4%EC%A6%88-%EB%A9%94%EB%89%B4-%EA%B0%80%EA%B2%A9-%EC%A0%95%EB%A6%AC/"]]},
+ {n:'가장맛있는족발',c:'족발·보쌈',u:'개',m:[['앞발 족발',0,0,''],['뒷발 족발',0,0,''],['반반 족발 (족발+불족)',0,0,'']]},
+ {n:'족발야시장',c:'족발·보쌈',u:'개',m:[['오리지널 족발 (중)',0,0,''],['직화 불족발 (중)',0,0,'']]},
+ {n:'동대문엽기떡볶이',c:'떡볶이·분식',u:'개',m:[['엽기떡볶이',14000,1,'',"https://www.opinionnews.co.kr/news/articleView.html?idxno=61886"],['로제떡볶이',16000,1,'',"https://www.yupdduk.com/sub/menu/yup-menu"],['마라떡볶이',16000,1,'',"https://www.yupdduk.com/sub/menu/yup-menu"]]},
+ {n:'신전떡볶이',c:'떡볶이·분식',u:'인분',m:[['신전떡볶이',4500,1,'',"https://www.opinionnews.co.kr/news/articleView.html?idxno=61886"],['치즈떡볶이',6500,1,'',"https://23expo.com/sinjeon-menu/"],['로제떡볶이',6500,1,'',"https://www.opinionnews.co.kr/news/articleView.html?idxno=61886"]]},
+ {n:'배떡',c:'떡볶이·분식',u:'개',m:[['로제떡볶이 (1~2인)',0,0,''],['1인 로제떡볶이',0,0,'']]},
+ {n:'청년다방',c:'떡볶이·분식',u:'개',m:[['불향차돌떡볶이',20000,1,'',"https://pocketo.co.kr/2026%EB%85%84-%EC%B2%AD%EB%85%84%EB%8B%A4%EB%B0%A9-%ED%94%84%EB%9E%9C%EC%B0%A8%EC%9D%B4%EC%A6%88-%EB%A9%94%EB%89%B4-%EA%B0%80%EA%B2%A9-%EC%A0%95%EB%A6%AC/"],['크림차돌떡볶이',20000,1,'',"https://pocketo.co.kr/2026%EB%85%84-%EC%B2%AD%EB%85%84%EB%8B%A4%EB%B0%A9-%ED%94%84%EB%9E%9C%EC%B0%A8%EC%9D%B4%EC%A6%88-%EB%A9%94%EB%89%B4-%EA%B0%80%EA%B2%A9-%EC%A0%95%EB%A6%AC/"]]}];
 const CARDS=['신한 SOL페이','신한카드','삼성카드','현대카드','KB국민카드','하나카드','우리카드','롯데카드','NH농협카드','BC카드'];
 // t: real 기사·공식 확인 / tip 커뮤니티 제보 / mine 내가 추가
-const SAMPLE=[
- {id:'dd-lotteon',t:'real',need:'롯데온에서 땡겨요 쿠폰 받기',app:'dd',kind:'app',type:'amt',v:3000,min:15000,until:'2026-12-31',note:'롯데온 이용 고객에게 주는 땡겨요 쿠폰 (롯데온에서 받기). 금액은 데일리안 기사 기준',src:'https://www.fnnews.com/news/202611250915365035'}];
+const SAMPLE=[];
 const OLDNOTES=['신한카드 결제 할인','삼성카드 결제 할인','현대카드 결제 할인','국민카드 10% 할인','하나카드 결제 할인','주말 할인 쿠폰','bhc 브랜드 할인','교촌 브랜드 할인','굽네 브랜드 할인','도미노 20% 할인','BBQ 브랜드 할인','첫 주문 아닌 재주문 쿠폰'];
 const TAG={real:'확인됨',tip:'제보',mine:'내가 추가'};
 const KIND={card:'카드 할인',app:'앱 쿠폰',brand:'브랜드 할인'};
@@ -272,10 +272,14 @@ if(cfg.mode!=='p')cfg.mode='d';
 const PICK=()=>cfg.mode==='p';
 const PK=(b=cfg.brand,i=cfg.menu)=>BRANDS[b].n+'|'+BRANDS[b].m[i][0];
 // 배달앱 가격 = 매장가 + 배달앱 추가금(이중가격제). 한국소비자연맹 조사(2026.11): 프랜차이즈 20곳 모두 배달앱이 더 비쌌고, 메뉴당 400~3,500원(1,000원이 가장 많음)
-const DUPC={'치킨':[2000,'치킨 가맹점 다수가 배달앱에서 2,000~3,000원 더 받아요(추정)'],'피자':[0,'공식 가격이 배달 주문 가격이에요'],'버거':[1000,'버거는 배달 메뉴를 따로 더 비싸게 받아요(메뉴당 약 1,000원 추정)'],'족발·보쌈':[2000,'배달앱에서 약 2,000원 더 받는 것으로 추정해요'],'떡볶이·분식':[1000,'배달앱에서 약 1,000원 더 받는 것으로 추정해요']};
-const DUPB={'BHC':[2000,'bhc 가맹점 상당수가 배달앱에서 2,000~3,000원 더 받아요(기사)'],'교촌치킨':[2000,'교촌 가맹점이 배달앱 가격을 2,000원 올렸어요(기사)'],'BBQ':[0,'BBQ는 본사 권장가를 유지한다고 밝혔어요(기사)'],'피자헛':[3000,'공식 가격이 포장가라 배달앱은 더 비싸요(약 3,000원 추정)']};
-const dup=(b=cfg.brand)=>DUPB[BRANDS[b].n]||DUPC[BRANDS[b].c]||[0,''];
-const price=(b=cfg.brand,i=cfg.menu)=>cfg.px[PK(b,i)]??BRANDS[b].m[i][1]+dup(b)[0];
+const SURVEY='https://www.ngonews.kr/news/articleView.html?idxno=244374';
+const DUPC={'_':[1000,'한국소비자연맹 조사에서 프랜차이즈는 모두 배달앱이 더 비쌌고, 1,000원 차이가 가장 많았어요',SURVEY]};
+const DUPB={'BHC':[2000,'bhc 가맹점 절반 이상이 배달앱 가격을 올려 뿌링클 21,000원 → 23,000원','https://www.startuptoday.co.kr/news/articleView.html?idxno=470364'],'교촌치킨':[2000,'교촌 가맹점이 배달앱 주요 메뉴를 2,000원씩 올렸어요','http://www.finomy.com/news/articleView.html?idxno=240170'],'자담치킨':[2000,'자담치킨 본사가 배달 가격을 2,000원 올렸어요','https://www.startuptoday.co.kr/news/articleView.html?idxno=470364']};
+const dup=(b=cfg.brand)=>DUPB[BRANDS[b].n]||DUPC._;
+// 출처로 확인한 가격이 없는 메뉴는 0(모름). 사용자가 넣으면 그 값.
+const known=(b=cfg.brand,i=cfg.menu)=>cfg.px[PK(b,i)]!==undefined||BRANDS[b].m[i][1]>0;
+const price=(b=cfg.brand,i=cfg.menu)=>cfg.px[PK(b,i)]??(BRANDS[b].m[i][1]?BRANDS[b].m[i][1]+dup(b)[0]:0);
+const lnk=(u,t)=>/^https?:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:'';
 const disc=(p,base)=>base<(+p.min||0)?0:p.type==='pct'?Math.min(Math.floor(base*(+p.v||0)/100),+p.cap||Infinity):(+p.v||0);
 
 const tg=p=>p.t==='tip'?' (제보)':'';
@@ -284,12 +288,13 @@ function calc(){
  return APPS.map(a=>{
   const menu=(mp+a.adj)*cfg.qty;
   const pick=PICK();
-  const fee0=pick?0:A().fees[a.id]??a.fee;
+  const fk=pick||A().fees[a.id]!==undefined;
+  const fee0=pick?0:A().fees[a.id]??0;
   const memOn=a.mem&&cfg.mems.includes(a.mem);
   const fee=memOn?0:fee0;
   const ps=promos.filter(p=>p.app===a.id&&on(p)&&got(p));
   const can=promos.filter(p=>p.app===a.id&&on(p)&&!got(p)&&(p.kind==='app'||(p.kind==='brand'&&p.brand===B.n)||(p.kind==='card'&&cfg.cards.includes(p.card))));
-  const lines=[['메뉴 '+won(menu)],[pick?'포장 · 배달비 없음':memOn?'배달비 0원 ('+a.mem+')':'배달비 '+won(fee)+(A().fees[a.id]===undefined?' (보통 배달비 추정 · 앱에서 본 배달비를 넣으면 정확해요)':'')]];
+  const lines=[[known()?'메뉴 '+won(menu):'메뉴 가격 미입력'],[pick?'포장 · 배달비 없음':memOn?'배달비 0원 ('+a.mem+')':fk?'배달비 '+won(fee):'배달비 미입력 (아래 칸에 넣어 주세요)']];
   let sub=menu;
   const br=ps.filter(p=>p.kind==='brand'&&p.brand===B.n).map(p=>[disc(p,menu),p]).sort((x,y)=>y[0]-x[0])[0];
   if(br&&br[0]){sub-=br[0];lines.push(['브랜드 −'+won(br[0])+tg(br[1]),1])}
@@ -305,15 +310,16 @@ function calc(){
   let card=null;
   if(cd&&cd[0]){pay-=cd[0];card=cd[1].card;lines.push([card+' −'+won(cd[0])+tg(cd[1]),1])}
   can.forEach(p=>lines.push(['쿠폰 받으면 −'+(p.type==='pct'?esc(p.v)+'%':won(+p.v))+' 더 ('+NEED(p)+')',0]));
-  return {a,total:pay,list:menu+fee0,lines,card};
- }).sort((x,y)=>x.total-y.total);
+  return {a,total:pay,list:menu+fee0,lines,card,feeOk:fk||memOn};
+ }).sort((x,y)=>(y.feeOk-x.feeOk)||x.total-y.total);
 }
 
+const T=t=>known()?won(t):'메뉴가 + '+won(t);
 function render(){
  const r=calc(),max=Math.max(...r.map(x=>x.list)),b=r[0],w=r[r.length-1];
  const B=BRANDS[cfg.brand],[mn]=B.m[cfg.menu];
- $('#win').innerHTML=`<div>${PICK()?'포장':esc(A().name)+' 배달'} · ${esc(B.n)} ${esc(mn)} ${cfg.qty}${B.u} 최저가</div><b>${esc(b.a.name)}${b.card?' + '+esc(b.card):''} · ${won(b.total)}</b><div>가장 비싼 곳보다 <span>${won(w.total-b.total)}</span> 아껴요</div>`;
- $('#rank').innerHTML=r.map((x,i)=>`<li class="r${i?'':' top'}"><div class="rh"><span class="no">${i+1}</span><span class="nm">${esc(x.a.name)}</span><span class="pr">${won(x.total)}</span></div><div class="track"><i style="width:${(x.total/max*100).toFixed(1)}%"></i></div><div class="chips">${x.lines.map(l=>`<s${l[1]?' class="m"':''}>${esc(l[0])}</s>`).join('')}</div><a class="go" href="${x.a.url}" target="_blank" rel="noopener">${esc(x.a.name)}에서 주문하기 →</a></li>`).join('');
+ $('#win').innerHTML=`<div>${PICK()?'포장':esc(A().name)+' 배달'} · ${esc(B.n)} ${esc(mn)} ${cfg.qty}${B.u} 최저가</div><b>${esc(b.a.name)}${b.card?' + '+esc(b.card):''} · ${T(b.total)}${b.feeOk?'':' + 배달비'}</b><div>가장 비싼 곳보다 <span>${won(w.total-b.total)}</span> 아껴요</div>${r.some(x=>!x.feeOk)?'<div class="warn">배달비를 안 넣은 앱이 있어요. 아래 "앱별 배달비"에 배달앱에서 본 배달비를 넣어야 정확한 순위가 나와요.</div>':''}`;
+ $('#rank').innerHTML=r.map((x,i)=>`<li class="r${i?'':' top'}"><div class="rh"><span class="no">${i+1}</span><span class="nm">${esc(x.a.name)}</span><span class="pr">${T(x.total)}${x.feeOk?'':' + 배달비'}</span></div><div class="track"><i style="width:${(x.total/max*100).toFixed(1)}%"></i></div><div class="chips">${x.lines.map(l=>`<s${l[1]?' class="m"':''}>${esc(l[0])}</s>`).join('')}</div><a class="go" href="${x.a.url}" target="_blank" rel="noopener">${esc(x.a.name)}에서 주문하기 →</a></li>`).join('');
  $('#promos').innerHTML=promos.map((p,i)=>`<tr class="${on(p)?'':'off'}"><td><span class="tag ${ended(p)?'end':esc(p.t||'mine')}">${ended(p)?'기간 종료':TAG[p.t]||'내가 추가'}</span></td><td>${esc(APPS.find(a=>a.id===p.app)?.name||p.app)}</td><td>${KIND[p.kind]||''}</td><td>${p.kind==='card'?esc(p.card):p.kind==='brand'?esc(p.brand)+' 주문':'누구나'}</td><td>${p.type==='pct'?esc(p.v)+'%'+(p.cap?' (최대 '+won(+p.cap)+')':''):won(+p.v)}</td><td>${won(+p.min||0)}</td><td>${NEED(p)?`<label class="have"><input type="checkbox" data-have="${esc(p.id)}" ${cfg.have.includes(p.id)?'checked':''}> 받았어요</label> <b>조건:</b> ${esc(NEED(p))}. `:''}${esc(p.note||'')}${/^https:\/\//.test(p.src||'')?` <a href="${esc(p.src)}" target="_blank" rel="noopener">출처</a>`:''}</td><td>${p.until?'~'+esc(p.until.slice(5).replace('-','/')):p.t==='tip'?'확인 필요':'상시'}</td><td>${p.t==='mine'?`<button class="x" data-del="${i-shared.length}" type="button" aria-label="삭제">삭제</button>`:''}</td></tr>`).join('');
  save('ppr.cfg',cfg);save('ppr.mine',mine);
  renderFeed();renderNear();
@@ -415,15 +421,17 @@ function fillMenu(){
  $('#cat').value=B.c;
  $('#brand').innerHTML=BRANDS.map((b,i)=>b.c===B.c?`<option value="${i}">${esc(b.n)}</option>`:'').join('');
  $('#brand').value=cfg.brand;
- $('#menu').innerHTML=B.m.map((m,i)=>`<option value="${i}">${esc(m[0])} (${cfg.px[PK(cfg.brand,i)]!==undefined?won(price(cfg.brand,i))+' · 내가 넣은 가격':'약 '+won(price(cfg.brand,i))})</option>`).join('');
+ $('#menu').innerHTML=B.m.map((m,i)=>`<option value="${i}">${esc(m[0])} (${cfg.px[PK(cfg.brand,i)]!==undefined?won(price(cfg.brand,i))+' · 내가 넣은 가격':known(cfg.brand,i)?'약 '+won(price(cfg.brand,i)):'가격 직접 입력'})</option>`).join('');
  $('#menu').value=cfg.menu;
  fillPrice();
 }
 function fillPrice(){
- const m=BRANDS[cfg.brand].m[cfg.menu],own=cfg.px[PK()]!==undefined;
- $('#price').value=price();
- const [dv,dn]=dup(),head=dv?`매장가 ${won(m[1])} + 배달앱 추가 ${won(dv)} (${esc(dn)}). `:`매장가 ${won(m[1])}${dn?' ('+esc(dn)+')':''}. `;
- $('#pnote').innerHTML=own?`배달앱에서 본 가격으로 직접 넣었어요 (추정 ${won(m[1]+dv)}). <button type="button" id="px-reset">되돌리기</button>`:head+(m[2]===2?`${esc(m[3])} 우리 동네 가게 가격으로 고치면 저장돼요.`:m[2]?'공식 홈페이지·기사로 확인한 가격이에요. 배달앱 가격은 매장마다 조금 다를 수 있어요.':'추정 가격이에요. 배달앱에서 본 가격으로 고치면 이 브라우저에 저장돼요.')+' 배달앱에서 본 가격을 넣으면 그 값으로 계산해요.';
+ const m=BRANDS[cfg.brand].m[cfg.menu],own=cfg.px[PK()]!==undefined,[dv,dn,du]=dup();
+ $('#price').value=price()||'';
+ $('#price').placeholder='가격 입력';
+ if(own){$('#pnote').innerHTML=`배달앱에서 본 가격으로 직접 넣었어요. <button type="button" id="px-reset">되돌리기</button>`;return}
+ if(!m[1]){$('#pnote').innerHTML='<b>출처로 확인된 가격이 없어요.</b> 배달앱에서 본 메뉴 가격을 넣어 주세요. 넣기 전에는 배달비·할인 차이만 비교해요.';return}
+ $('#pnote').innerHTML=`매장가 ${won(m[1])} (${lnk(m[4],'출처')}) + 배달앱 추가 ${won(dv)} (${esc(dn)}, ${lnk(du,'출처')}). 가게마다 다를 수 있어요. 배달앱에서 본 가격을 넣으면 그 값으로 계산해요.`;
 }
 
 function setup(){
@@ -441,7 +449,7 @@ setup();render();
 $('#brand').addEventListener('change',e=>{cfg.brand=+e.target.value;cfg.menu=0;fillMenu();render()});
 $('#menu').addEventListener('change',e=>{cfg.menu=+e.target.value;fillPrice();render()});
 $('#cat').addEventListener('change',e=>{cfg.brand=BRANDS.findIndex(b=>b.c===e.target.value);cfg.menu=0;fillMenu();render()});
-$('#price').addEventListener('change',e=>{const v=Math.round(+e.target.value);if(v>0&&v!==BRANDS[cfg.brand].m[cfg.menu][1]+dup()[0])cfg.px[PK()]=v;else delete cfg.px[PK()];fillMenu();render()});
+$('#price').addEventListener('change',e=>{const v=Math.round(+e.target.value);if(v>0&&v!==(BRANDS[cfg.brand].m[cfg.menu][1]?BRANDS[cfg.brand].m[cfg.menu][1]+dup()[0]:0))cfg.px[PK()]=v;else delete cfg.px[PK()];fillMenu();render()});
 $('#pnote').addEventListener('click',e=>{if(e.target.id==='px-reset'){delete cfg.px[PK()];fillMenu();render()}});
 $('#qty').addEventListener('change',e=>{cfg.qty=+e.target.value;render()});
 $('#cards').addEventListener('change',()=>{cfg.cards=[...document.querySelectorAll('#cards input:checked')].map(i=>i.value);render()});
@@ -464,6 +472,13 @@ $('#refresh').addEventListener('click',refresh);
 $('#kkey').value=load('ppr.kakao','');
 $('#near-go').addEventListener('click',findNear);
 const PKG={bm:'com.sampleapp',ce:'com.coupang.mobile.eats',yg:'com.fineapp.yogiyo',dd:'com.shinhan.o2o'};
+// 출처 같은 바깥 링크는 휴대폰 브라우저로 열기 (앱 안에서는 새 창이 안 열려요)
+document.addEventListener('click',async e=>{
+ const a=e.target.closest('a[target="_blank"]');if(!a||a.classList.contains('go'))return;
+ const L=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.AppLauncher;if(!L)return;
+ e.preventDefault();
+ try{await L.openUrl({url:a.href})}catch(err){location.href=a.href}
+});
 $('#rank').addEventListener('click',async e=>{
  const a=e.target.closest('a.go');if(!a)return;
  const L=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.AppLauncher;if(!L)return;
