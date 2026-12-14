@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14 23:05 (KST)",
+ "updatedAt": "2026-12-14 23:41 (KST)",
  "promos": [
   {
    "id": "dd-bhc6000",
@@ -42,88 +42,22 @@
    "t": "tip",
    "type": "amt",
    "v": 1000
-  },
-  {
-   "id": "ex-bm-bhc",
-   "app": "bm",
-   "brand": "BHC",
-   "kind": "brand",
-   "min": 20000,
-   "note": "bhc 브랜드 할인",
-   "t": "ex",
-   "type": "amt",
-   "v": 2000
-  },
-  {
-   "id": "ex-bm-hyundai",
-   "app": "bm",
-   "card": "현대카드",
-   "kind": "card",
-   "min": 20000,
-   "note": "현대카드 결제 할인",
-   "t": "ex",
-   "type": "amt",
-   "v": 3000
-  },
-  {
-   "id": "ex-bm-kb",
-   "app": "bm",
-   "cap": 3000,
-   "card": "KB국민카드",
-   "kind": "card",
-   "min": 15000,
-   "note": "국민카드 10% 할인",
-   "t": "ex",
-   "type": "pct",
-   "v": 10
-  },
-  {
-   "id": "ex-ce-kyochon",
-   "app": "ce",
-   "brand": "교촌치킨",
-   "kind": "brand",
-   "min": 20000,
-   "note": "교촌 브랜드 할인",
-   "t": "ex",
-   "type": "amt",
-   "v": 3000
-  },
-  {
-   "id": "ex-ce-samsung",
-   "app": "ce",
-   "card": "삼성카드",
-   "kind": "card",
-   "min": 20000,
-   "note": "삼성카드 결제 할인",
-   "t": "ex",
-   "type": "amt",
-   "v": 3000
-  },
-  {
-   "id": "ex-yg-domino",
-   "app": "yg",
-   "brand": "도미노피자",
-   "cap": 6000,
-   "kind": "brand",
-   "min": 25000,
-   "note": "도미노 20% 할인",
-   "t": "ex",
-   "type": "pct",
-   "v": 20
-  },
-  {
-   "id": "ex-yg-hana",
-   "app": "yg",
-   "card": "하나카드",
-   "kind": "card",
-   "min": 18000,
-   "note": "하나카드 결제 할인",
-   "t": "ex",
-   "type": "amt",
-   "v": 3000
   }
  ],
  "updates": [
+  {
+   "id": "u20261214-10",
+   "at": "2026-12-14 23:41",
+   "kind": "fix",
+   "text": "메뉴 가격을 배달앱 가격(매장가 + 이중가격 추가금)으로 계산해요. 예: BHC 뿌링클 21,000 → 23,000원.",
+   "src": "https://www.ngonews.kr/news/articleView.html?idxno=244374"
+  },
+  {
+   "id": "u20261214-9",
+   "at": "2026-12-14 23:40",
+   "kind": "fix",
+   "text": "출처 없이 화면 예시로 넣어 두었던 할인 7개(현대카드 −3,000원 등)를 지웠어요. 이제 출처가 있는 할인만 보여줘요."
+  },
   {
    "id": "u20261214-7",
    "at": "2026-12-14 23:05",
