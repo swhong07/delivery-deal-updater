@@ -64,8 +64,18 @@ jobs:
         working-directory: app/android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          KS="$GITHUB_WORKSPACE/app/ci/debug.keystore"
+          ./gradlew assembleDebug --no-daemon \
+            -Pandroid.injected.signing.store.file="$KS" \
+            -Pandroid.injected.signing.store.password=android \
+            -Pandroid.injected.signing.key.alias=androiddebugkey \
+            -Pandroid.injected.signing.key.password=android
           cp app/build/outputs/apk/debug/app-debug.apk ../../delivery-deal.apk
+          # 서명 검사: 저장소의 키와 같지 않으면 실패 (다르면 휴대폰에 덮어 설치가 안 돼요)
+          WANT=$(keytool -list -v -keystore "$KS" -storepass android -alias androiddebugkey | grep -m1 "SHA256:" | awk '{print $2}')
+          GOT=$(keytool -printcert -jarfile ../../delivery-deal.apk | grep -m1 "SHA256:" | awk '{print $2}')
+          echo "키 $WANT"; echo "APK $GOT"
+          test -n "$WANT" && test "$WANT" = "$GOT"
 
       - name: 릴리스에 올리기
         uses: softprops/action-gh-release@v2
